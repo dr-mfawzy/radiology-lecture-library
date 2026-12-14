@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dr-mfawzy.github.io/radiology-lecture-library/sitemap.xml

@@ -1,0 +1,3051 @@
+{
+  "asOf": "2026-12-14",
+  "source": "EBDR Revision Course source catalog",
+  "records": [
+    {
+      "title": "184 Case discussion",
+      "date": "January 16, 2026",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram Part 1",
+            "url": "https://t.me/c/3265959969/1071"
+          },
+          {
+            "label": "Telegram Part 2",
+            "url": "https://t.me/c/3265959969/1073"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Exam Orientation",
+      "date": "January 13, 2026",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1064"
+          }
+        ]
+      }
+    },
+    {
+      "title": "183 Case discussion",
+      "date": "January 9, 2026",
+      "speaker": "Ibrahim Shalaby",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/988"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Mixed Cases",
+      "date": "January 6, 2026",
+      "speaker": "Hekmat Samir",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/964"
+          }
+        ]
+      }
+    },
+    {
+      "title": "TB as a great mimicker for cancer",
+      "date": "January 4, 2026",
+      "speaker": "Esraa Deab (Ayda Youssef)",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/Xw3Vc-5H_cQ?si=jgk0LSH2rLBnk6jo"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK Review",
+      "date": "January 4, 2026",
+      "speaker": "Hytham Nafady",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/957"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Spotting Cases",
+      "date": "January 3, 2026",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/948"
+          }
+        ]
+      }
+    },
+    {
+      "title": "181 Short Cases - part 2",
+      "date": "January 1, 2026",
+      "speaker": "Ayman Hamdy Gaballah",
+      "subspecialty": "Body imaging",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/932"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case discussion",
+      "date": "December 31, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1144"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/887"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Hepatobiliary Interventional Radiology",
+      "date": "December 28, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "Interventional Radiology | GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1152"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/876"
+          }
+        ]
+      }
+    },
+    {
+      "title": "181 Short Cases - part 1",
+      "date": "December 26, 2025",
+      "speaker": "Ayman Hamdy Gaballah",
+      "subspecialty": "Body imaging",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/856"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK cases",
+      "date": "December 23, 2025",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1163"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/853"
+          }
+        ]
+      }
+    },
+    {
+      "title": "neuro cases",
+      "date": "December 20, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/823"
+          }
+        ]
+      }
+    },
+    {
+      "title": "180 Case discussion",
+      "date": "December 19, 2025",
+      "speaker": "Hassan Elkiki",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/789"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Acute pelvic Pain",
+      "date": "December 16, 2025",
+      "speaker": "Nagham Nabil Omar",
+      "subspecialty": "Emergency | Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1179"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/788"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "date": "December 13, 2025",
+      "speaker": "Fathallah Awad",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/744"
+          }
+        ]
+      }
+    },
+    {
+      "title": "179 Case Discussion",
+      "date": "December 12, 2025",
+      "speaker": "Ibrahim Shalaby",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/723"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Spotting Cases",
+      "date": "December 11, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Google Drive",
+            "url": "https://drive.google.com/file/d/1z9_HRBkg_n4LfS1tsUdjezuo3nQ5F_dS/view?usp=drive_link"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cases Review",
+      "date": "December 6, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/675"
+          }
+        ]
+      }
+    },
+    {
+      "title": "How to be familiar with RadiAnt DICOM Viewer in exam",
+      "date": "December 6, 2025",
+      "speaker": "Hekmat Samir",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/1343528132/6390"
+          }
+        ]
+      }
+    },
+    {
+      "title": "178 Case Discussion",
+      "date": "December 5, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/601"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Spotting Cases",
+      "date": "December 2, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/581"
+          }
+        ]
+      }
+    },
+    {
+      "title": "177 Radiology Cases: The critical thinking",
+      "date": "November 28, 2025",
+      "speaker": "Ibrahim Shalaby",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/526"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Emergency Cases",
+      "date": "November 25, 2025",
+      "speaker": "Hekmat Samir",
+      "subspecialty": "Emergency",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/aVEQQLRA"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/453"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GIT Cases",
+      "date": "November 22, 2025",
+      "speaker": "Fathallah Awad",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/787"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/869"
+          }
+        ]
+      }
+    },
+    {
+      "title": "176 Cardiac Cases",
+      "date": "November 14, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Cardiac",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/Pc9DzaDb"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/365"
+          }
+        ]
+      }
+    },
+    {
+      "title": "175 Case Discussion",
+      "date": "November 7, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/Hd1AyDpL"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/364"
+          }
+        ]
+      }
+    },
+    {
+      "title": "174 Chest Cases",
+      "date": "October 31, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Chest",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/CU8ilRaA"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/363"
+          }
+        ]
+      }
+    },
+    {
+      "title": "173 Case Discussion",
+      "date": "October 24, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/bN022SrY"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/362"
+          }
+        ]
+      }
+    },
+    {
+      "title": "172 Case discussion",
+      "date": "October 17, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 4,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/DGfvoBbis1s?si=6BeYsiyXoRMtiJGO"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1143"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/361"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/rY01QITD"
+          }
+        ]
+      }
+    },
+    {
+      "title": "171 Case Discussion",
+      "date": "October 10, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/SuHtC05LKr8?si=rnp_iy4GWqj8u63R"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/6c8l2ArA"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/360"
+          }
+        ]
+      }
+    },
+    {
+      "title": "170 Cardiac cases - Part 2 (Cardiomyopathies)",
+      "date": "October 3, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Cardiac",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/n4u4fx87cS0?si=Q96-WJ4s9Y_GfR2T"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/aJVXEJDR"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/359"
+          }
+        ]
+      }
+    },
+    {
+      "title": "169 Cardiac cases - Part 1",
+      "date": "September 26, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Cardiac",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/xO1Kosw2JyA?si=zLM5hwdInQRjAAUV"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/6U0XTbJa"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/358"
+          }
+        ]
+      }
+    },
+    {
+      "title": "168 Basics of MSK Ultrasound",
+      "date": "September 19, 2025",
+      "speaker": "Ahmed Mohamed Abdelkhalek",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/rE0SxaRY"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/357"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neuroimaging Case Review",
+      "date": "September 16, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1142"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/356"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/6JckjZiJ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "167 What does coronary CT add?",
+      "date": "September 12, 2025",
+      "speaker": "Ibrahim Helmy",
+      "subspecialty": "Cardiac",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/zAU0mRSY"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/355"
+          }
+        ]
+      }
+    },
+    {
+      "title": "166 Different GIT Cases (Part 2)",
+      "date": "September 5, 2025",
+      "speaker": "Dalia Mounir Fahmy",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/oGc7y9QJSwI?si=iQR0LbPW-5Kfa_HP"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/2RlCTTRa"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/354"
+          }
+        ]
+      }
+    },
+    {
+      "title": "165 Different GIT Cases (Part 1)",
+      "date": "August 29, 2025",
+      "speaker": "Dalia Mounir Fahmy",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/OvBmShwY_ZU?si=Yp5vS9xIYNQXHpf9"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/PEs2RD4L"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/353"
+          }
+        ]
+      }
+    },
+    {
+      "title": "164 MRI & MR Arthrography of the ankle joint",
+      "date": "August 22, 2025",
+      "speaker": "Mohamed Hafez",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/0PMSQjPqjMM?si=Ru5klMvlYnDAfG0U"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/SMEyUBCJ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/352"
+          }
+        ]
+      }
+    },
+    {
+      "title": "163 MR Arthrography of the wrist joint",
+      "date": "August 15, 2025",
+      "speaker": "Mohamed Hafez",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/OYk20DrL"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/351"
+          }
+        ]
+      }
+    },
+    {
+      "title": "162 Case Discussion",
+      "date": "August 8, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/J9seGda55o8?si=R-mIvtTleNvXdSkn"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/bMlAxa6T"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/350"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK Cases",
+      "date": "August 5, 2025",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/nVllxCIB"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/349"
+          }
+        ]
+      }
+    },
+    {
+      "title": "161 Case Discussion",
+      "date": "August 1, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/fAjfGjn_jIo?si=fi8h0egWmMW0tApX"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/7EMEWbDZ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/348"
+          }
+        ]
+      }
+    },
+    {
+      "title": "159 Imaging of Common Intracranial Lesions",
+      "date": "July 18, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 2,
+      "sourceTitleVariants": [
+        "Not found",
+        "159 Imaging of Common Intracranial Lesions:"
+      ],
+      "sourceTitleIssue": true,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/1F2AqS83qig?si=7mfDHp6bLRtQQz5H"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/uZ1BjA5I"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/347"
+          }
+        ]
+      }
+    },
+    {
+      "title": "158 Case Discussion",
+      "date": "July 11, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/4UXYAl7iv0Q?si=eIjyhjbmSs4uHwfI"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/aZlnVKKR"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/331"
+          }
+        ]
+      }
+    },
+    {
+      "title": "155 Case Discussion",
+      "date": "June 20, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/0zFSV1U0Zww?si=ISzEjr2b4xoiPegf"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/CBs2gBZR"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/330"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MCQ Revision",
+      "date": "June 19, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/329"
+          }
+        ]
+      }
+    },
+    {
+      "title": "154 Case Discussion",
+      "date": "June 13, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/MxDi1qPh7m4?si=XZ2uGvTZAwUMcxCg"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/vEs02BLT"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/328"
+          }
+        ]
+      }
+    },
+    {
+      "title": "4D Ultrasound",
+      "date": "June 2, 2025",
+      "speaker": "Nagham Nabil Omar",
+      "subspecialty": "Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1178"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/327"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/3Q9SmbxB"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GU Cases",
+      "date": "May 31, 2025",
+      "speaker": "Fathallah Awad",
+      "subspecialty": "Genitourinary",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/yM0CEBRa"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/326"
+          }
+        ]
+      }
+    },
+    {
+      "title": "153 Snapshots of Skeletal Secrets: A Case-Based MSK Imaging Review",
+      "date": "May 30, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/iJ1CTSDY"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/325"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pediatric Cases",
+      "date": "May 28, 2025",
+      "speaker": "Shaimaa AbdelSattar Mohammad",
+      "subspecialty": "Pediatric",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/324"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/yNlnUSSD"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pediatric Cases",
+      "date": "May 24, 2025",
+      "speaker": "Mohamed El Tomy",
+      "subspecialty": "Pediatric",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/HNlEgTSb"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/323"
+          }
+        ]
+      }
+    },
+    {
+      "title": "152 Multiple Sclerosis",
+      "date": "May 23, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 4,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 2,
+      "sourceTitleVariants": [
+        "Not found",
+        "152 Multiple Sclerosis"
+      ],
+      "sourceTitleIssue": true,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/A85ooxWMeTo?si=yUEIo-8gPHlD3EQ0"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1141"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/322"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/zBtHQIxS"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fetal MRI",
+      "date": "May 19, 2025",
+      "speaker": "Nagham Nabil Omar",
+      "subspecialty": "Female | Pediatric",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1177"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/318"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/GRU0ibJA"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GIT Cases",
+      "date": "May 18, 2025",
+      "speaker": "Fathallah Awad",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/2RVViZiK"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/317"
+          }
+        ]
+      }
+    },
+    {
+      "title": "151 Interstitial Pneumonias Beyond UIP",
+      "date": "May 16, 2025",
+      "speaker": "Khaled Ahmed Abuzeid",
+      "subspecialty": "Chest",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 2,
+      "sourceTitleVariants": [
+        "Not found",
+        "151 Interstitial Pneumonias Beyond UIP"
+      ],
+      "sourceTitleIssue": true,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/6M1nySKQ"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/Pyekqcz7l20?si=m25Hg4UwzL2djE2J"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/316"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Interventional Radiology",
+      "date": "May 15, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "Interventional Radiology",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1150"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/315"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/vZl0wJBa"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Spinal cord & Vertebrae",
+      "date": "May 14, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1140"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/314"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/rY0ihZiS"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Breast Cancer",
+      "date": "May 13, 2025",
+      "speaker": "Nagham Nabil Omar",
+      "subspecialty": "Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1176"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/313"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/DEtS2YIS"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Breast and uterus imaging Revision",
+      "date": "May 11, 2025",
+      "speaker": "Heba Tantawy",
+      "subspecialty": "Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/uBVCVZpD"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/312"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Coronary CT & Cardiac MRI",
+      "date": "May 10, 2025",
+      "speaker": "Ahmed Samir",
+      "subspecialty": "Cardiac",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/OI13mAKZ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/255"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Spinal cord & Vertebrae",
+      "date": "May 10, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/mNNEiRiK"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/256"
+          }
+        ]
+      }
+    },
+    {
+      "title": "150 Diagnosis of pulmonary embolism during pregnancy",
+      "date": "May 9, 2025",
+      "speaker": "Mohamed Mostafa Basha",
+      "subspecialty": "Chest | Female",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 2,
+      "sourceTitleIssue": true,
+      "sourceTitleVariants": [
+        "Not found",
+        "150 Diagnosis of pulmonary embolism during pregnancy Chest",
+        "150 Diagnosis of pulmonary embolism during pregnancy"
+      ],
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/uA1XnDBI"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/j7npPDK5BQE?si=2NW26FDgO2tzvTlX"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/254"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Nuclear PET CT Cases",
+      "date": "May 7, 2025",
+      "speaker": "Hanan Elahwal",
+      "subspecialty": "Nuclear",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/uV9gABpK"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/253"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Brain & Breast Cases",
+      "date": "May 6, 2025",
+      "speaker": "Ayda Youssef | Nagham Nabil Omar",
+      "subspecialty": "Neuro | Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1139"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/252"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/aM0GxApS"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Brain Venous Sinuses Cases",
+      "date": "May 5, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 4,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/CjokjylZ8FQ?si=NIZHRHwQ1mjEJnfO"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1137"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/250"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/GIFxURbQ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Congenital anomalies of inner ear structures",
+      "date": "May 5, 2025",
+      "speaker": "Mahitab Ghoneim",
+      "subspecialty": "Head & Neck",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/6Qt2XApa"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/251"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pediatric Neuro Cases",
+      "date": "May 4, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro | Pediatric",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1136"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/249"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/bN8hgD7J"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Nuclear Gamma Scan Cases",
+      "date": "May 3, 2025",
+      "speaker": "Hanan Elahwal",
+      "subspecialty": "Nuclear",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/OR1GwCSC"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/248"
+          }
+        ]
+      }
+    },
+    {
+      "title": "149 Inside the Mind: Radiological Journeys Through the Brain",
+      "date": "May 2, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/jNdRiZgD"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/247"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chest Cases",
+      "date": "May 1, 2025",
+      "speaker": "Dalia Ibrahim",
+      "subspecialty": "Chest",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/Tdcy2DJQ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/246"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Head & Neck Cases",
+      "date": "April 30, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro | Head & Neck",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1135"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/245"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/PVUxkDRY"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Anorectal Cancer Imaging",
+      "date": "April 29, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1149"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/244"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/yVsUULia"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sellar and parasellar Tumors",
+      "date": "April 28, 2025",
+      "speaker": "Susan Omar",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/DIlmQZbb"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/243"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neuroimaging Case Review",
+      "date": "April 27, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1134"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/242"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/XE9XUaJQ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK Case Discussion",
+      "date": "April 26, 2025",
+      "speaker": "Fathallah Awad",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/bct0zSBZ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/241"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Urological Case Discussion",
+      "date": "April 24, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "Genitourinary",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/3BtT2C4A"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/240"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Breast imaging",
+      "date": "April 23, 2025",
+      "speaker": "Jehan Al Tohamy",
+      "subspecialty": "Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1155"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/239"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/fNVlEbwK"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK Cases",
+      "date": "April 22, 2025",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/3B0yFTKD"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/238"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "date": "April 21, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1148"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/237"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/3MlXXTDC"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Hydrops Fetalis",
+      "date": "April 20, 2025",
+      "speaker": "Nagham Nabil Omar",
+      "subspecialty": "Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1175"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/236"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/SM1gGAZS"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "date": "April 19, 2025",
+      "speaker": "Shimaa Abdelhamid",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/Tc8AUY7L"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/235"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1096"
+          }
+        ]
+      }
+    },
+    {
+      "title": "148 Hypersensitivity Pneumonitis",
+      "date": "April 18, 2025",
+      "speaker": "Khaled Ahmed Abuzeid",
+      "subspecialty": "Chest",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/KJ1TDRpD"
+          },
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/a7WNoqg6Sj4?si=gouhvE4P6dMbGIoU"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/234"
+          }
+        ]
+      }
+    },
+    {
+      "title": "148 Spotting Cases - Exam revision 2024",
+      "date": "April 18, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion | Exam Revision",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/Pb1F5Q0G90I?si=P28baPR6NT0es6Ni"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Chest Cases",
+      "date": "April 17, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Chest",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1133"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/yBt2iDzZ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/233"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GI Case Discussion",
+      "date": "April 16, 2025",
+      "speaker": "Yousef Ahmed Yousef Selim",
+      "subspecialty": "GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/vE9lBKQI"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/232"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK Cases",
+      "date": "April 15, 2025",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1165"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/231"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/DEk3zArA"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neuroimaging Case Review",
+      "date": "April 14, 2025",
+      "speaker": "Wageih Abdelhafez Mohamed",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1147"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/230"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/3c8V3KzJ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neuroimaging Case Review",
+      "date": "April 13, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro | Head & Neck",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1131"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/229"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/eU1TTZ5K"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "date": "April 12, 2025",
+      "speaker": "Fathallah Awad",
+      "subspecialty": "Genitourinary | GIT",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/7QFQBRgJ"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/228"
+          }
+        ]
+      }
+    },
+    {
+      "title": "147 Spotting Cases",
+      "date": "April 11, 2025",
+      "speaker": "Hesham Elsheikh",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/SRlHEIKb"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neuroimaging Case Review",
+      "date": "April 10, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro | Head & Neck",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1130"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/LA0w1DAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MSK Cases",
+      "date": "April 8, 2025",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1164"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/226"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/HM1nFZLR"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Neuroimaging Case Review",
+      "date": "April 7, 2025",
+      "speaker": "Ayda Youssef",
+      "subspecialty": "Neuro",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1129"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/225"
+          },
+          {
+            "label": "MEGA",
+            "url": "https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA/file/bRtFHbhJ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "",
+      "date": "December 21, 2024",
+      "speaker": "",
+      "subspecialty": "",
+      "label": "December 21, 2024",
+      "lectureNotes": "",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "url": "https://t.me/c/3265959969/485",
+            "label": "Telegram"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "date": "December 17, 2024",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1161"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/482"
+          }
+        ]
+      }
+    },
+    {
+      "title": "",
+      "date": "December 14, 2024",
+      "speaker": "",
+      "subspecialty": "",
+      "label": "December 14, 2024",
+      "lectureNotes": "",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "url": "https://t.me/c/3265959969/481",
+            "label": "Telegram"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "date": "December 10, 2024",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/1162"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3265959969/483"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cardiac MRI",
+      "date": "April 4, 2024",
+      "speaker": "Ramy Mohamed El-Toukhy",
+      "subspecialty": "Cardiac",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 2,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "url": "https://t.me/c/3265959969/1103",
+            "label": "Telegram Part 1"
+          },
+          {
+            "url": "https://t.me/c/3265959969/1104",
+            "label": "Telegram Part 2"
+          }
+        ]
+      }
+    },
+    {
+      "title": "99 Case discussion - Exam revision 2023",
+      "date": "March 15, 2024",
+      "speaker": "Hesham Elsheikh | Ayda Youssef",
+      "subspecialty": "General & case discussion | Exam Revision",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/_FtYMvVKJnw?si=9rHd0rLb5Z6bZkF7"
+          }
+        ]
+      }
+    },
+    {
+      "title": "37 Fellowship revision (part 2) - Exam revision 2022",
+      "date": "December 2, 2022",
+      "speaker": "Hesham Elsheikh | Ragab Hani Donkol | Ayda Youssef",
+      "subspecialty": "General & case discussion | Neuro | Exam Revision",
+      "lectureNotes": "Added",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/kCZdsko-I74?si=S_m7zPklDPiBpmTN"
+          }
+        ]
+      }
+    },
+    {
+      "title": "17 Spot cases - Exam 2021",
+      "date": "June 17, 2022",
+      "speaker": "Hesham Elsheikh | Ayda Youssef",
+      "subspecialty": "General & case discussion | Neuro | Exam Revision",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": true,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://youtu.be/tR5GdBENsLw?si=PREQoqwrpcHU2EPV"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cardiac CT/MRI Revision",
+      "speaker": "Rana Tarek Khafagy",
+      "subspecialty": "Cardiac",
+      "date": "",
+      "lectureNotes": "",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "url": "https://t.me/c/3265959969/480",
+            "label": "Telegram"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case Discussion",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "",
+      "date": "",
+      "lectureNotes": "",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "url": "https://t.me/c/3265959969/1160",
+            "label": "Telegram"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Spotting Playlists",
+      "speaker": "Alaa Mohamed Reda",
+      "subspecialty": "",
+      "date": "",
+      "lectureNotes": "",
+      "status": "",
+      "resourceCount": 3,
+      "presentationPresent": false,
+      "sourceViews": [
+        "Database",
+        "By Lecturer"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "url": "https://radiopaedia.org/playlists/78661?lang=us",
+            "label": "Radiopaedia playlist 1"
+          },
+          {
+            "url": "https://radiopaedia.org/playlists/67295?lang=us",
+            "label": "Radiopaedia playlist 2"
+          },
+          {
+            "url": "https://radiopaedia.org/playlists/68036?lang=us",
+            "label": "Radiopaedia playlist 3"
+          }
+        ]
+      }
+    }
+  ]
+}
