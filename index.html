@@ -119,14 +119,14 @@ a.credit-kunya:hover{background:rgba(230,187,112,.28);border-color:#f6dba4;trans
 .lede{max-width:780px;margin-top:10px;color:#c9b9e6;font-size:clamp(15px,1.35vw,17px)}
 .lede b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 
-.source-note{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px;margin-top:26px;padding:20px 22px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.07);box-shadow:0 18px 44px rgba(10,5,25,.35);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.source-note{display:flex;flex-direction:column;gap:14px;margin-top:26px;padding:20px 22px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.07);box-shadow:0 18px 44px rgba(10,5,25,.35);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
 .source-note h2{margin:0 0 4px;color:#fff;font-size:16px;letter-spacing:-.01em}
 .source-note p{margin:0;font-size:13px;color:#c9b9e6}
-.course-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.course-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
 .channel{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.09);color:#fff;font-size:13px;font-weight:650;text-decoration:none;transition:background .16s ease,transform .16s ease,box-shadow .16s ease}
 .channel svg{width:16px;height:16px;color:#e6c07a}
 .channel:hover{background:rgba(255,255,255,.18);transform:translateY(-1px);box-shadow:0 8px 18px rgba(10,5,25,.3)}
-.source-caveat{grid-column:1/-1;margin:0;font-size:12px;color:#b3a0d6}
+.source-caveat{margin:0;font-size:12px;color:#b3a0d6}
 .source-caveat a{color:#f0cf94;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .source-caveat a:hover{color:#ffe3b1}
 
@@ -285,8 +285,6 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
 @media (max-width:860px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .source-note{grid-template-columns:1fr}
-  .course-links{justify-content:flex-start}
-  .source-caveat{grid-column:auto}
 }
 @media (max-width:760px){
   .lecture-row{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"date main" "links links";align-items:start;gap:10px 14px;padding:15px 14px}
