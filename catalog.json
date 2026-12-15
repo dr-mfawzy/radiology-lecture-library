@@ -3929,14 +3929,22 @@
       "subspecialty": "Interventional",
       "lectureNotes": "Not Yet",
       "status": "",
-      "resourceCount": 0,
+      "resourceCount": 1,
       "presentationPresent": false,
       "sourceViews": [
         "New"
       ],
       "sourceRowCount": 1,
       "sourceTitleIssue": false,
-      "duration": "2:06:35"
+      "duration": "2:06:35",
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=BVmC32_dP0I"
+          }
+        ]
+      }
     },
     {
       "title": "Intervention and Vascular Radiology Cases (Part 2)",
@@ -3945,14 +3953,22 @@
       "subspecialty": "Interventional",
       "lectureNotes": "Not Yet",
       "status": "",
-      "resourceCount": 0,
+      "resourceCount": 1,
       "presentationPresent": false,
       "sourceViews": [
         "New"
       ],
       "sourceRowCount": 1,
       "sourceTitleIssue": false,
-      "duration": "1:15:15"
+      "duration": "1:15:15",
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=2U--xaLNsw4"
+          }
+        ]
+      }
     }
   ]
 }
