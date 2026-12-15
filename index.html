@@ -323,9 +323,22 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
         <span class="field-label">Search the whole site</span>
         <input id="gq" type="search" placeholder="Lectures, files, videos, lecturers, Arabic titles&hellip;" autocomplete="off">
       </label>
+      <label class="field">
+        <span class="field-label">Content</span>
+        <select id="gtype">
+          <option value="">All content</option>
+          <option value="lectures">Lecture catalog</option>
+          <option value="files">MEGA order files</option>
+          <option value="videos">YouTube videos</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Year</span>
+        <select id="gyear"><option value="">All years</option></select>
+      </label>
       <button type="button" class="btn-ghost" id="greset" hidden>Clear</button>
     </div>
-    <div class="global-results" id="global-body" aria-label="Search results"></div>
+    <div class="global-results" id="global-body"></div>
   </section>
 
   <nav class="site-nav" aria-label="Sections">
@@ -879,17 +892,23 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     return q === "" || String(haystack || "").toLowerCase().indexOf(q) !== -1;
   }
 
-  function globalLectureHit(r, q) {
-    return matchText([r.title, r.speaker, r.subspecialty].join(" "), q);
+  function matchYear(raw, year) {
+    if (!year) return true;
+    var d = toUTC(raw);
+    return Boolean(d && String(d.getUTCFullYear()) === year);
   }
 
-  function globalFileHit(g, q) {
+  function globalLectureHit(r, q, year) {
+    return matchText([r.title, r.speaker, r.subspecialty].join(" "), q) && matchYear(r.date, year);
+  }
+
+  function globalFileHit(g, q, year) {
     var lm = g.linkMatch || {};
-    return matchText([g.filename, lm.title, lm.speaker].join(" "), q);
+    return matchText([g.filename, lm.title, lm.speaker].join(" "), q) && matchYear(g.lectureDate, year);
   }
 
-  function globalChannelHit(item, q) {
-    return matchText([item.title_en, item.title_ar].filter(Boolean).join(" "), q);
+  function globalChannelHit(item, q, year) {
+    return matchText([item.title_en, item.title_ar].filter(Boolean).join(" "), q) && matchYear(item.date, year);
   }
 
   function globalRow(kind, title, sub, date, chips, extraClass) {
@@ -926,6 +945,8 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
 
   function renderGlobal() {
     var q = by("gq").value.trim().toLowerCase();
+    var type = by("gtype").value;
+    var year = by("gyear").value;
 
     var list = by("global-body");
     list.replaceChildren();
@@ -939,50 +960,56 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     var frag = document.createDocumentFragment();
     var total = 0;
 
-    var lectures = linked.filter(function (r) { return globalLectureHit(r, q); });
-    if (lectures.length) {
-      frag.appendChild(globalGroupHeading("Lecture catalog", lectures.length));
-      var lf = document.createDocumentFragment();
-      lectures.forEach(function (r) { lf.appendChild(lectureRow(r)); });
-      frag.appendChild(lf);
-      total += lectures.length;
-    }
-
-    var groups = new Map();
-    videos.forEach(function (v) {
-      if (!v.filename) return;
-      if (!groups.has(v.filename)) {
-        groups.set(v.filename, { filename: v.filename, lectureDate: "", duration: "", linkMatch: null });
+    if (!type || type === "lectures") {
+      var lectures = linked.filter(function (r) { return globalLectureHit(r, q, year); });
+      if (lectures.length) {
+        frag.appendChild(globalGroupHeading("Lecture catalog", lectures.length));
+        var lf = document.createDocumentFragment();
+        lectures.forEach(function (r) { lf.appendChild(lectureRow(r)); });
+        frag.appendChild(lf);
+        total += lectures.length;
       }
-      var g = groups.get(v.filename);
-      if (v.lectureDate && !g.lectureDate) g.lectureDate = v.lectureDate;
-      if (v.screenshotDuration && !g.duration) g.duration = v.screenshotDuration;
-      if (hasDirect(v.linkMatch) && !hasDirect(g.linkMatch)) g.linkMatch = v.linkMatch;
-    });
-    var files = Array.from(groups.values())
-      .filter(function (g) { return hasDirect(g.linkMatch) && globalFileHit(g, q); })
-      .map(function (g) { return Object.assign({}, g, { num: fileNumber(g.filename) }); })
-      .sort(function (a, b) {
-        if (a.num !== null && b.num === null) return -1;
-        if (a.num === null && b.num !== null) return 1;
-        if (a.num !== null && a.num !== b.num) return a.num - b.num;
-        return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
-      });
-    if (files.length) {
-      frag.appendChild(globalGroupHeading("MEGA order files", files.length));
-      var ff = document.createDocumentFragment();
-      files.forEach(function (g) { ff.appendChild(fileCard(g)); });
-      frag.appendChild(ff);
-      total += files.length;
     }
 
-    var ch = channelItems.filter(function (item) { return globalChannelHit(item, q); });
-    if (ch.length) {
-      frag.appendChild(globalGroupHeading("YouTube channel videos", ch.length));
-      var cf = document.createDocumentFragment();
-      ch.forEach(function (item) { cf.appendChild(channelRow(item)); });
-      frag.appendChild(cf);
-      total += ch.length;
+    if (!type || type === "files") {
+      var groups = new Map();
+      videos.forEach(function (v) {
+        if (!v.filename) return;
+        if (!groups.has(v.filename)) {
+          groups.set(v.filename, { filename: v.filename, lectureDate: "", duration: "", linkMatch: null });
+        }
+        var g = groups.get(v.filename);
+        if (v.lectureDate && !g.lectureDate) g.lectureDate = v.lectureDate;
+        if (v.screenshotDuration && !g.duration) g.duration = v.screenshotDuration;
+        if (hasDirect(v.linkMatch) && !hasDirect(g.linkMatch)) g.linkMatch = v.linkMatch;
+      });
+      var files = Array.from(groups.values())
+        .filter(function (g) { return hasDirect(g.linkMatch) && globalFileHit(g, q, year); })
+        .map(function (g) { return Object.assign({}, g, { num: fileNumber(g.filename) }); })
+        .sort(function (a, b) {
+          if (a.num !== null && b.num === null) return -1;
+          if (a.num === null && b.num !== null) return 1;
+          if (a.num !== null && a.num !== b.num) return a.num - b.num;
+          return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
+        });
+      if (files.length) {
+        frag.appendChild(globalGroupHeading("MEGA order files", files.length));
+        var ff = document.createDocumentFragment();
+        files.forEach(function (g) { ff.appendChild(fileCard(g)); });
+        frag.appendChild(ff);
+        total += files.length;
+      }
+    }
+
+    if (!type || type === "videos") {
+      var ch = channelItems.filter(function (item) { return globalChannelHit(item, q, year); });
+      if (ch.length) {
+        frag.appendChild(globalGroupHeading("YouTube channel videos", ch.length));
+        var cf = document.createDocumentFragment();
+        ch.forEach(function (item) { cf.appendChild(channelRow(item)); });
+        frag.appendChild(cf);
+        total += ch.length;
+      }
     }
 
     if (!total) {
@@ -991,7 +1018,33 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     list.appendChild(frag);
 
     by("global-count").textContent = total + " result" + (total === 1 ? "" : "s") + " across the library";
-    by("greset").hidden = false;
+    by("greset").hidden = !(q || type || year);
+  }
+
+  function initGlobal() {
+    var years = Array.from(new Set(
+      linked.map(function (r) {
+        var d = toUTC(r.date);
+        return d ? d.getUTCFullYear() : null;
+      }).filter(Boolean).concat(
+        channelItems.map(function (item) {
+          var d = toUTC(item.date);
+          return d ? d.getUTCFullYear() : null;
+        }).filter(Boolean)
+      )
+    )).sort(function (a, b) { return b - a; });
+    addOptions(by("gyear"), years);
+
+    ["gq", "gtype", "gyear"].forEach(function (id) {
+      by(id).addEventListener("input", renderGlobal);
+    });
+    by("greset").addEventListener("click", function () {
+      by("gq").value = "";
+      by("gtype").value = "";
+      by("gyear").value = "";
+      renderGlobal();
+      by("gq").focus();
+    });
   }
 
   by("stat-lectures").textContent = linked.length;
@@ -1025,7 +1078,6 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     renderGlobal();
     by("gq").focus();
   });
-
   var toTop = by("to-top");
   window.addEventListener("scroll", function () {
     toTop.classList.toggle("is-visible", window.scrollY > 700);
@@ -1039,6 +1091,7 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
   renderMegaOrder();
   initChannel();
   renderChannel();
+  initGlobal();
   renderGlobal();
 })();
 </script></body></html>
