@@ -3203,54 +3203,6 @@
       }
     },
     {
-      "title": "MRI Breast Lecture 2 (Part 1)",
-      "date": "December 9, 2026",
-      "speaker": "Dr. Eman Fakar",
-      "subspecialty": "Breast",
-      "lectureNotes": "Not Yet",
-      "status": "",
-      "resourceCount": 1,
-      "presentationPresent": false,
-      "sourceViews": [
-        "New"
-      ],
-      "sourceRowCount": 1,
-      "sourceTitleIssue": false,
-      "duration": "1:51:03",
-      "sourceLinks": {
-        "resources": [
-          {
-            "label": "Telegram",
-            "url": "https://t.me/c/3995912545/1168"
-          }
-        ]
-      }
-    },
-    {
-      "title": "MRI Breast Lecture 2 (Part 2)",
-      "date": "December 9, 2026",
-      "speaker": "Dr. Eman Fakar",
-      "subspecialty": "Breast",
-      "lectureNotes": "Not Yet",
-      "status": "",
-      "resourceCount": 1,
-      "presentationPresent": false,
-      "sourceViews": [
-        "New"
-      ],
-      "sourceRowCount": 1,
-      "sourceTitleIssue": false,
-      "duration": "1:16:56",
-      "sourceLinks": {
-        "resources": [
-          {
-            "label": "Telegram",
-            "url": "https://t.me/c/3995912545/1169"
-          }
-        ]
-      }
-    },
-    {
       "title": "Cases Review (Part 1)",
       "date": "December 4, 2026",
       "speaker": "Dr. Hasan El-Kiki",
@@ -3390,54 +3342,6 @@
           {
             "label": "Telegram",
             "url": "https://t.me/c/3995912545/983"
-          }
-        ]
-      }
-    },
-    {
-      "title": "MRI Breast Lecture 1 (Part 1)",
-      "date": "November 28, 2026",
-      "speaker": "Dr. Eman Fakar",
-      "subspecialty": "Breast",
-      "lectureNotes": "Not Yet",
-      "status": "",
-      "resourceCount": 1,
-      "presentationPresent": false,
-      "sourceViews": [
-        "New"
-      ],
-      "sourceRowCount": 1,
-      "sourceTitleIssue": false,
-      "duration": "0:59:42",
-      "sourceLinks": {
-        "resources": [
-          {
-            "label": "Telegram",
-            "url": "https://t.me/c/3995912545/981"
-          }
-        ]
-      }
-    },
-    {
-      "title": "MRI Breast Lecture 1 (Part 2)",
-      "date": "November 28, 2026",
-      "speaker": "Dr. Eman Fakar",
-      "subspecialty": "Breast",
-      "lectureNotes": "Not Yet",
-      "status": "",
-      "resourceCount": 1,
-      "presentationPresent": false,
-      "sourceViews": [
-        "New"
-      ],
-      "sourceRowCount": 1,
-      "sourceTitleIssue": false,
-      "duration": "0:24:28",
-      "sourceLinks": {
-        "resources": [
-          {
-            "label": "Telegram",
-            "url": "https://t.me/c/3995912545/982"
           }
         ]
       }
