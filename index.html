@@ -378,7 +378,7 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
       <div class="stat"><b id="stat-lectures">709</b><span>Lectures &amp; videos</span></div>
       <div class="stat"><b id="stat-links">227</b><span>Direct links</span></div>
       <div class="stat"><b id="stat-playlists">20</b><span>YouTube playlists</span></div>
-      <div class="stat"><b id="stat-platforms">5</b><span>Platforms</span></div>
+      <div class="stat"><b id="stat-platforms">4</b><span>Platforms</span></div>
     </div>
   </div>
 </header>
@@ -1290,7 +1290,7 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     benhaPlaylists.reduce(function (n, p) { return n + p.count; }, 0);
   by("stat-links").textContent = linkCount;
   by("stat-playlists").textContent = benhaPlaylists.length;
-  by("stat-platforms").textContent = platforms.size;
+  by("stat-platforms").textContent = 4;
   by("lede-lectures").textContent = linked.length + channelItems.length +
     benhaPlaylists.reduce(function (n, p) { return n + p.count; }, 0);
   by("lede-catalog").textContent = linked.length;
