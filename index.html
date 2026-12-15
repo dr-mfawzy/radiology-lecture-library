@@ -185,6 +185,18 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
 .muted-small{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.5}
 .file-match,.file-links{grid-column:span 2}
 
+/* ---------- Global search ---------- */
+.global-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.global-bar .field-search{flex:1 1 320px}
+.global-results{display:flex;flex-direction:column;gap:0}
+.global-group{margin:10px 0 6px;color:var(--ink);font-size:13px;font-weight:750;letter-spacing:.02em}
+.global-group:first-child{margin-top:0}
+.global-group-count{color:var(--muted);font-weight:650}
+.global-results .file-card{margin:0 0 14px}
+@media (max-width:520px){
+  .global-bar .btn-ghost{flex:1 1 100%}
+}
+
 /* ---------- Footer ---------- */
 .site-footer{margin-top:8px;padding:26px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
 .site-footer strong{color:var(--ink);font-weight:700}
@@ -297,6 +309,25 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
 </header>
 
 <main>
+  <section class="panel global-search" id="search-all" aria-labelledby="search-all-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Search</p>
+        <h2 id="search-all-title">Search everything</h2>
+        <p class="hint">One search across the lecture catalog, the MEGA-order files, and the YouTube channel videos.</p>
+      </div>
+      <p class="count" id="global-count" aria-live="polite"></p>
+    </div>
+    <div class="global-bar">
+      <label class="field field-search">
+        <span class="field-label">Search the whole site</span>
+        <input id="gq" type="search" placeholder="Lectures, files, videos, lecturers, Arabic titles&hellip;" autocomplete="off">
+      </label>
+      <button type="button" class="btn-ghost" id="greset" hidden>Clear</button>
+    </div>
+    <div class="global-results" id="global-body" aria-label="Search results"></div>
+  </section>
+
   <nav class="site-nav" aria-label="Sections">
     <a href="#catalog">Catalog</a>
     <a href="#screenshot-order">MEGA order</a>
@@ -842,6 +873,127 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     });
   }
 
+  /* ---------- Global search across all sections ---------- */
+
+  function matchText(haystack, q) {
+    return q === "" || String(haystack || "").toLowerCase().indexOf(q) !== -1;
+  }
+
+  function globalLectureHit(r, q) {
+    return matchText([r.title, r.speaker, r.subspecialty].join(" "), q);
+  }
+
+  function globalFileHit(g, q) {
+    var lm = g.linkMatch || {};
+    return matchText([g.filename, lm.title, lm.speaker].join(" "), q);
+  }
+
+  function globalChannelHit(item, q) {
+    return matchText([item.title_en, item.title_ar].filter(Boolean).join(" "), q);
+  }
+
+  function globalRow(kind, title, sub, date, chips, extraClass) {
+    var row = document.createElement("article");
+    row.className = "lecture-row" + (extraClass ? " " + extraClass : "");
+
+    var d = toUTC(date);
+    var dateEl = document.createElement(d ? "time" : "div");
+    dateEl.className = "row-date" + (d ? "" : " is-empty");
+    if (d) dateEl.dateTime = d.toISOString().slice(0, 10);
+    dateEl.appendChild(text("b", null, d ? String(d.getUTCDate()).padStart(2, "0") : "\u2014"));
+    dateEl.appendChild(text("span", null, d ? MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear() : ""));
+
+    var main = text("div", "row-main");
+    main.appendChild(text("h3", "row-title", title));
+    if (sub) main.appendChild(text("p", "row-sub", sub));
+    main.appendChild(text("p", "row-meta", kind));
+
+    var links = text("div", "row-links");
+    if (chips) links.appendChild(chips);
+
+    row.appendChild(dateEl);
+    row.appendChild(main);
+    row.appendChild(links);
+    return row;
+  }
+
+  function globalGroupHeading(name, count) {
+    var h = text("h4", "global-group");
+    h.appendChild(document.createTextNode(name));
+    h.appendChild(text("span", "global-group-count", " " + count));
+    return h;
+  }
+
+  function renderGlobal() {
+    var q = by("gq").value.trim().toLowerCase();
+
+    var list = by("global-body");
+    list.replaceChildren();
+    if (!q) {
+      list.appendChild(emptyState("Search across the whole library", "Type above to search lectures, MEGA files, and YouTube videos at once."));
+      by("global-count").textContent = "";
+      by("greset").hidden = true;
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    var total = 0;
+
+    var lectures = linked.filter(function (r) { return globalLectureHit(r, q); });
+    if (lectures.length) {
+      frag.appendChild(globalGroupHeading("Lecture catalog", lectures.length));
+      var lf = document.createDocumentFragment();
+      lectures.forEach(function (r) { lf.appendChild(lectureRow(r)); });
+      frag.appendChild(lf);
+      total += lectures.length;
+    }
+
+    var groups = new Map();
+    videos.forEach(function (v) {
+      if (!v.filename) return;
+      if (!groups.has(v.filename)) {
+        groups.set(v.filename, { filename: v.filename, lectureDate: "", duration: "", linkMatch: null });
+      }
+      var g = groups.get(v.filename);
+      if (v.lectureDate && !g.lectureDate) g.lectureDate = v.lectureDate;
+      if (v.screenshotDuration && !g.duration) g.duration = v.screenshotDuration;
+      if (hasDirect(v.linkMatch) && !hasDirect(g.linkMatch)) g.linkMatch = v.linkMatch;
+    });
+    var files = Array.from(groups.values())
+      .filter(function (g) { return hasDirect(g.linkMatch) && globalFileHit(g, q); })
+      .map(function (g) { return Object.assign({}, g, { num: fileNumber(g.filename) }); })
+      .sort(function (a, b) {
+        if (a.num !== null && b.num === null) return -1;
+        if (a.num === null && b.num !== null) return 1;
+        if (a.num !== null && a.num !== b.num) return a.num - b.num;
+        return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
+      });
+    if (files.length) {
+      frag.appendChild(globalGroupHeading("MEGA order files", files.length));
+      var ff = document.createDocumentFragment();
+      files.forEach(function (g) { ff.appendChild(fileCard(g)); });
+      frag.appendChild(ff);
+      total += files.length;
+    }
+
+    var ch = channelItems.filter(function (item) { return globalChannelHit(item, q); });
+    if (ch.length) {
+      frag.appendChild(globalGroupHeading("YouTube channel videos", ch.length));
+      var cf = document.createDocumentFragment();
+      ch.forEach(function (item) { cf.appendChild(channelRow(item)); });
+      frag.appendChild(cf);
+      total += ch.length;
+    }
+
+    if (!total) {
+      frag.appendChild(emptyState("No matches anywhere in the library", "Try a different term, or search in Arabic."));
+    }
+    list.appendChild(frag);
+
+    by("global-count").textContent = total + " result" + (total === 1 ? "" : "s") + " across the library";
+    by("greset").hidden = false;
+  }
+
   by("stat-lectures").textContent = linked.length;
   by("stat-links").textContent = linkCount;
   by("stat-platforms").textContent = platforms.size;
@@ -867,6 +1019,13 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     by("q").focus();
   });
 
+  by("gq").addEventListener("input", renderGlobal);
+  by("greset").addEventListener("click", function () {
+    by("gq").value = "";
+    renderGlobal();
+    by("gq").focus();
+  });
+
   var toTop = by("to-top");
   window.addEventListener("scroll", function () {
     toTop.classList.toggle("is-visible", window.scrollY > 700);
@@ -880,5 +1039,6 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
   renderMegaOrder();
   initChannel();
   renderChannel();
+  renderGlobal();
 })();
 </script></body></html>
