@@ -119,8 +119,18 @@ main{max-width:1180px;margin:0 auto;padding:22px 20px 56px}
 .site-nav a:hover{background:var(--surface-2);color:var(--brand-strong)}
 .panel{position:relative;margin:0 0 22px;padding:clamp(18px,2.5vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);scroll-margin-top:18px}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.eyebrow{margin:0 0 6px;color:var(--eyebrow);font-size:10.5px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
-.eyebrow-num{display:inline-grid;place-items:center;min-width:2.6em;height:1.9em;padding:0 .5em;margin-right:.35em;border-radius:8px;background:linear-gradient(135deg,var(--gold),#b8863a);color:#fff;font-size:1.55em;font-weight:850;letter-spacing:.02em;line-height:1;box-shadow:0 3px 10px rgba(201,150,63,.25)}
+/* collapsible section header */
+.section-head{width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.section-head .count{margin-left:auto}
+.section-chevron{flex:none;align-self:flex-end;color:var(--muted);font-size:13px;transition:transform .2s ease;margin-bottom:2px}
+.section-toggle{flex:none;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--brand-strong);font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.section-toggle:hover{background:var(--surface-2);border-color:var(--brand)}
+.section-toggle::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;transition:transform .2s ease}
+.section.is-collapsed .section-toggle::before{transform:rotate(-90deg)}
+.section.is-collapsed .section-chevron{transform:rotate(-90deg)}
+.section-body{transition:max-height .28s ease,opacity .2s ease}
+.section.is-collapsed .section-body{display:none}
+.section-head:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}.eyebrow{margin:0 0 6px;color:var(--eyebrow);font-size:10.5px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
 h2{margin:0;color:var(--ink);font-size:clamp(22px,2.4vw,28px);font-weight:740;letter-spacing:-.025em;line-height:1.2}
 .hint{max-width:760px;margin:8px 0 0;color:var(--muted);font-size:13.5px}
 .count{margin:0;color:var(--muted);font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -246,9 +256,6 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
   .course-links{justify-content:flex-start}
   .source-caveat{grid-column:auto}
 }
-@media (max-width:520px){
-  .eyebrow-num{min-width:2.2em;height:1.7em;font-size:1.35em}
-}
 @media (max-width:760px){
   .lecture-row{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"date main" "links links";align-items:start;gap:10px 14px;padding:15px 14px}
   .row-links{justify-content:flex-start;max-width:none;padding-top:2px}
@@ -323,6 +330,10 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.6" y="5.6" width="18.8" height="12.8" rx="4"/><path d="m10.2 9.3 4.9 2.7-4.9 2.7V9.3Z" fill="currentColor" stroke="none"/></svg>
           Radiology Department Benha YouTube channel
         </a>
+        <a class="channel" href="https://mega.nz/folder/LQ9jyDpa#MmRUE4ZOLiKrz3VMDkY3XA" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 18.4h9.1a4 4 0 0 0 .6-7.9 6 6 0 0 0-11.5-.6 3.9 3.9 0 0 0 1.8 8.5Z"/></svg>
+          MEGA Folder
+        </a>
       </nav>
       <p class="source-caveat">Only lectures with a direct resource are listed. Private Telegram posts may require group membership, and access is controlled by each provider.</p>
     </section>
@@ -370,22 +381,24 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
   </section>
 
   <nav class="site-nav" aria-label="Sections">
-    <a href="#catalog">Catalog</a>
+    <a href="#catalog">Telegram &amp; MEGA</a>
     <a href="#screenshot-order">MEGA order</a>
-    <a href="#channel">Radiolory Interactive Course YouTube channel</a>
-    <a href="#benha">Radiology Department Benha YouTube channel</a>
+    <a href="#channel">Radiolory Course</a>
+    <a href="#benha">Benha Radiology</a>
     <a href="#source-notes">Course channels</a>
   </nav>
 
   <section class="panel" id="catalog">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-num">01</span> &middot; Catalog</p>
-        <h2>Lecture catalog</h2>
-        <p class="hint">Open each lecture directly at Telegram, YouTube, MEGA, Google Drive, or Radiopaedia. MOHP/EKB-only records are omitted; access is controlled by each provider.</p>
+        <p class="eyebrow">Telegram and MEGA collections</p>
+        <h2>Lecture catalog &mdash; Telegram &amp; MEGA collections</h2>
+        <p class="hint">Open each lecture directly at Telegram, YouTube, MEGA, Google Drive, or Radiopaedia. Access is controlled by each provider.</p>
       </div>
       <p class="count" id="catalog-count" aria-live="polite"></p>
+      <span class="section-toggle" id="catalog-toggle">Expand</span>
     </div>
+    <div class="section-body" id="catalog-body-wrap">
     <div class="toolbar">
       <label class="field field-search">
         <span class="field-label">Search</span>
@@ -412,17 +425,20 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     </div>
     <div class="catalog-list" id="catalog-body" role="list" aria-label="Lecture catalog"></div>
     <noscript><p class="noscript">This catalog is rendered with JavaScript. The raw data is available in <a href="catalog.json">catalog.json</a>.</p></noscript>
+    </div>
   </section>
 
   <section class="panel" id="screenshot-order">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-num">02</span> &middot; MEGA order</p>
+        <p class="eyebrow">MEGA order</p>
         <h2>Lectures by MEGA order number</h2>
         <p class="hint">Only files with a confirmed direct link are shown, ordered by the number in the filename so it matches the MEGA folder. Each card keeps the filename, lecture date, video length, and direct link together.</p>
       </div>
       <p class="count" id="screenshot-number-count" aria-live="polite"></p>
+      <span class="section-toggle" id="mega-toggle">Expand</span>
     </div>
+    <div class="section-body" id="mega-body-wrap">
     <div class="toolbar toolbar-single">
       <label class="field field-search">
         <span class="field-label">Search files</span>
@@ -430,17 +446,20 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
       </label>
     </div>
     <div class="file-grid" id="screenshot-number-body"></div>
+    </div>
   </section>
 
   <section class="panel" id="channel">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-num">03</span> &middot; YouTube channel</p>
+        <p class="eyebrow">YouTube channel</p>
         <h2>Radiolory Interactive Course YouTube channel</h2>
         <p class="hint">All videos published on this YouTube channel, with the English title first and the Arabic title in parentheses where one exists.</p>
       </div>
       <p class="count" id="channel-count" aria-live="polite"></p>
+      <span class="section-toggle" id="channel-toggle">Expand</span>
     </div>
+    <div class="section-body" id="channel-body-wrap">
     <div class="toolbar">
       <label class="field field-search">
         <span class="field-label">Search videos</span>
@@ -461,17 +480,20 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
       <button type="button" class="btn-ghost" id="creset" hidden>Clear</button>
     </div>
     <div class="channel-list" id="channel-body" role="list" aria-label="YouTube channel videos"></div>
+    </div>
   </section>
 
   <section class="panel" id="benha">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-num">04</span> &middot; YouTube channel</p>
-        <h2>Radiology Department, Benha University Hospital YouTube channel</h2>
+        <p class="eyebrow">Benha University Radiology Department</p>
+        <h2>Benha University Radiology Department YouTube channel</h2>
         <p class="hint"><span dir="rtl">قسم الأشعة مستشفى بنها الجامعي</span> &mdash; all playlists of the channel, organized by topic. Every video opens in YouTube, and each playlist can be expanded or collapsed.</p>
       </div>
       <p class="count" id="benha-count" aria-live="polite"></p>
+      <span class="section-toggle" id="benha-toggle">Expand</span>
     </div>
+    <div class="section-body" id="benha-body-wrap">
     <div class="toolbar">
       <label class="field field-search">
         <span class="field-label">Search playlists and videos</span>
@@ -480,6 +502,7 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
       <button type="button" class="btn-ghost" id="breset" hidden>Clear</button>
     </div>
     <div class="benha-list" id="benha-body"></div>
+    </div>
   </section>
 </main>
 
@@ -1265,6 +1288,38 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
     by("bq").focus();
   });
 
+  /* ---------- Collapsible sections ---------- */
+
+  function initCollapsible() {
+    var sections = document.querySelectorAll("section.panel");
+    sections.forEach(function (sec) {
+      var head = sec.querySelector(".section-head");
+      var body = sec.querySelector(".section-body");
+      var toggle = sec.querySelector(".section-toggle");
+      if (!head || !body) return;
+      sec.classList.add("section");
+
+      var setState = function (collapsed) {
+        sec.classList.toggle("is-collapsed", collapsed);
+        body.hidden = collapsed;
+        if (toggle) toggle.textContent = collapsed ? "Expand" : "Collapse";
+      };
+
+      // collapsed by default (all sections)
+      setState(true);
+
+      head.addEventListener("click", function () {
+        setState(!sec.classList.contains("is-collapsed"));
+      });
+      head.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          head.click();
+        }
+      });
+    });
+  }
+
   var toTop = by("to-top");
   window.addEventListener("scroll", function () {
     toTop.classList.toggle("is-visible", window.scrollY > 700);
@@ -1281,5 +1336,6 @@ input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0
   initGlobal();
   renderGlobal();
   renderBenha();
+  initCollapsible();
 })();
 </script></body></html>
