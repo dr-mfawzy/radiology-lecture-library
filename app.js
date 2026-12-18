@@ -257,6 +257,14 @@
     });
     main.appendChild(meta);
 
+    if (record.importantNote) {
+      var note = text("p", "lecture-note");
+      note.setAttribute("role", "note");
+      note.appendChild(text("strong", "lecture-note-label", "Very important: "));
+      note.appendChild(document.createTextNode(String(record.importantNote)));
+      main.appendChild(note);
+    }
+
     var links = text("div", "row-links");
     var valid = linksOf(record);
     if (!valid.length) {
@@ -287,7 +295,7 @@
 
     var rows = displayRecords.filter(function (r) {
       if (q) {
-        var hay = [r.title, r.speaker, r.subspecialty].join(" ").toLowerCase();
+        var hay = [r.title, r.speaker, r.subspecialty, r.importantNote].join(" ").toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       if (year) {
@@ -609,7 +617,7 @@
       if (subs.indexOf(spec) === -1) return false;
     }
     if (dq) return matchDate(r.date, dq);
-    return matchText([r.title, r.speaker, r.subspecialty].join(" "), q);
+    return matchText([r.title, r.speaker, r.subspecialty, r.importantNote].join(" "), q);
   }
 
   function globalFileHit(g, q, year, spec, dq) {

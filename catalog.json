@@ -3,6 +3,31 @@
   "source": "EBDR Revision Course source catalog",
   "records": [
     {
+      "title": "Mixed Cases",
+      "date": "December 28, 2026",
+      "speaker": "Dr. Hassan El-Kiki",
+      "subspecialty": "General & case discussion",
+      "lectureNotes": "Not Yet",
+      "importantNote": "This lecture may be the source of one long case in the June 2027 3rd Board Long Cases Exam. It may also be the source of one long case in the Part 3 exam on 13 January 2027.",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "New"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3995912545/1270"
+          }
+        ]
+      },
+      "duration": ""
+    },
+    {
       "title": "MSK cases",
       "date": "December 16, 2026",
       "speaker": "Mahmoud Rezk",
