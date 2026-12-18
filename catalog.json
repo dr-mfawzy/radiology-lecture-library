@@ -1,7 +1,79 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-18",
   "source": "EBDR Revision Course source catalog",
   "records": [
+    {
+      "title": "MSK cases",
+      "date": "December 16, 2026",
+      "speaker": "Mahmoud Rezk",
+      "subspecialty": "MSK",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "New"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3995912545/1226"
+          }
+        ]
+      },
+      "duration": ""
+    },
+    {
+      "title": "Primary Amenorrhea",
+      "date": "December 16, 2026",
+      "speaker": "Dr. Soha Talaat",
+      "subspecialty": "Female",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "New"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3995912545/1227"
+          }
+        ]
+      },
+      "duration": ""
+    },
+    {
+      "title": "Breast Spots",
+      "date": "December 15, 2026",
+      "speaker": "Dr. Yousef Ahmed",
+      "subspecialty": "Breast",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "New"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "Telegram",
+            "url": "https://t.me/c/3995912545/1220"
+          }
+        ]
+      },
+      "duration": ""
+    },
     {
       "title": "184 Case discussion",
       "date": "January 16, 2026",
