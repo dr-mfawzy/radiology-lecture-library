@@ -68,6 +68,15 @@
     return d ? d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear() : "";
   }
 
+  function newestFirst(a, b) {
+    var da = toUTC(a.date), db = toUTC(b.date);
+    var ta = da ? da.getTime() : null, tb = db ? db.getTime() : null;
+    if (ta === null && tb === null) return 0;
+    if (ta === null) return 1;
+    if (tb === null) return -1;
+    return tb - ta;
+  }
+
   function text(tag, className, value) {
     var el = document.createElement(tag);
     if (className) el.className = className;
@@ -555,13 +564,13 @@
 
   function parseDateQuery(q) {
     // supports: 21-12-2024, 21/12/2024, 21.12.2024, 2024-12-21
-    var m = q.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})\b/);
+    var m2 = q.match(/(?:^|[^\d])(\d{4})-(\d{1,2})-(\d{1,2})(?=$|[^\d])/);
+    if (m2) return { d: +m2[3], m: +m2[2], y: +m2[1] };
+    var m = q.match(/(?:^|[^\d])(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})(?=$|[^\d])/);
     if (m) {
       var y = +m[3]; if (y < 100) y += 2000;
       return { d: +m[1], m: +m[2], y: y }; // m[1]=day m[2]=month in D-M-Y input
     }
-    var m2 = q.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
-    if (m2) return { d: +m2[3], m: +m2[2], y: +m2[1] };
     return null;
   }
 
@@ -622,16 +631,16 @@
 
   function globalFileHit(g, q, year, spec, dq) {
     if (!matchYear(g.lectureDate, year)) return false;
-    if (dq) return matchDate(g.lectureDate, dq);
     var lm = g.linkMatch || {};
     if (spec && !textHasSpec([g.filename, lm.title, lm.speaker].join(" "), spec)) return false;
+    if (dq) return matchDate(g.lectureDate, dq);
     return matchText([g.filename, lm.title, lm.speaker].join(" "), q);
   }
 
   function globalChannelHit(item, q, year, spec, dq) {
     if (!matchYear(item.date, year)) return false;
-    if (dq) return matchDate(item.date, dq);
     if (spec && !textHasSpec([item.title_en, item.title_ar].filter(Boolean).join(" "), spec)) return false;
+    if (dq) return matchDate(item.date, dq);
     return matchText([item.title_en, item.title_ar].filter(Boolean).join(" "), q);
   }
 
@@ -676,7 +685,7 @@
 
     var list = by("global-body");
     list.replaceChildren();
-    if (!q && !spec) {
+    if (!q && !type && !year && !spec) {
       list.appendChild(emptyState("Search across the whole library", "Type above to search lectures, MEGA files, and YouTube videos at once, filter by specialty, or search a date like 21-12-2024."));
       by("global-count").textContent = "";
       by("greset").hidden = true;
@@ -687,7 +696,8 @@
     var total = 0;
 
     if (!type || type === "lectures") {
-      var lectures = displayRecords.filter(function (r) { return globalLectureHit(r, q, year, spec, dq); });
+      var lectures = displayRecords.filter(function (r) { return globalLectureHit(r, q, year, spec, dq); })
+        .sort(newestFirst);
       if (lectures.length) {
         frag.appendChild(globalGroupHeading("Lecture catalog", lectures.length));
         var lf = document.createDocumentFragment();
@@ -728,7 +738,8 @@
     }
 
     if (!type || type === "videos") {
-      var ch = channelItems.filter(function (item) { return globalChannelHit(item, q, year, spec, dq); });
+      var ch = channelItems.filter(function (item) { return globalChannelHit(item, q, year, spec, dq); })
+        .slice().sort(newestFirst);
       if (ch.length) {
         frag.appendChild(globalGroupHeading("YouTube channel videos", ch.length));
         var cf = document.createDocumentFragment();
@@ -745,6 +756,7 @@
           if (globalChannelHit(v, q, year, spec, dq)) bh.push({ pl: pl.name, v: v });
         });
       });
+      bh.sort(function (a, b) { return newestFirst(a.v, b.v); });
       if (bh.length) {
         frag.appendChild(globalGroupHeading("Benha University playlists", bh.length));
         var bf = document.createDocumentFragment();
