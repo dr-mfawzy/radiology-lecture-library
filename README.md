@@ -6,7 +6,7 @@ Compiled by Dr. Mohamed Fawzy Abdeldayem
 
 [Open the course library](https://dr-mfawzy.github.io/radiology-lecture-library/)
 
-A static, responsive lecture library with light and dark themes, covering 745 lectures and videos: 142 catalog records with 261 direct resource links across Telegram, YouTube, MEGA, and Google Drive, plus 164 Radiolory YouTube videos and 439 videos across 20 Benha playlists.
+A static, responsive lecture library with light and dark themes, covering 746 lectures and videos: 143 catalog records with 262 direct resource links across Telegram, YouTube, MEGA, and Google Drive, plus 164 Radiolory YouTube videos and 439 videos across 20 Benha playlists.
 
 ## What is included
 

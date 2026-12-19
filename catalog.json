@@ -3988,32 +3988,8 @@
       "duration": "4:00:00"
     },
     {
-      "title": "INTERVENTION AND VASCULAR RADIOLOGY CASES - PART 1 - DR. AMR SAADAWY",
-      "date": "January 1, 2015",
-      "speaker": "Dr. Amr Saadawy",
-      "subspecialty": "Interventional",
-      "lectureNotes": "Not Yet",
-      "status": "",
-      "resourceCount": 1,
-      "presentationPresent": false,
-      "sourceViews": [
-        "New"
-      ],
-      "sourceRowCount": 1,
-      "sourceTitleIssue": false,
-      "duration": "2:06:35",
-      "sourceLinks": {
-        "resources": [
-          {
-            "label": "YouTube",
-            "url": "https://www.youtube.com/watch?v=BVmC32_dP0I"
-          }
-        ]
-      }
-    },
-    {
       "title": "INTERVENTION AND VASCULAR RADIOLOGY CASES - PART 2 - DR. AMR SAADAWY",
-      "date": "January 1, 2015",
+      "date": "December 11, 2015",
       "speaker": "Dr. Amr Saadawy",
       "subspecialty": "Interventional",
       "lectureNotes": "Not Yet",
@@ -4031,6 +4007,30 @@
           {
             "label": "YouTube",
             "url": "https://www.youtube.com/watch?v=2U--xaLNsw4"
+          }
+        ]
+      }
+    },
+    {
+      "title": "INTERVENTION AND VASCULAR RADIOLOGY CASES - PART 1 - DR. AMR SAADAWY",
+      "date": "December 10, 2015",
+      "speaker": "Dr. Amr Saadawy",
+      "subspecialty": "Interventional",
+      "lectureNotes": "Not Yet",
+      "status": "",
+      "resourceCount": 1,
+      "presentationPresent": false,
+      "sourceViews": [
+        "New"
+      ],
+      "sourceRowCount": 1,
+      "sourceTitleIssue": false,
+      "duration": "2:06:35",
+      "sourceLinks": {
+        "resources": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=BVmC32_dP0I"
           }
         ]
       }
