@@ -79,6 +79,48 @@
     return tb - ta;
   }
 
+  // Honorific-free search folding: drops Dr./Prof./Professor/Pro titles, merges
+  // common spelling variants of lecturer names, and collapses punctuation and
+  // whitespace so "ayda yousef", "Dr. Ayda Yousef" and "ayda youssef" all match.
+  function foldSearch(value) {
+    var s = String(value == null ? "" : value).toLowerCase();
+    s = s.replace(/[\u2018\u2019\u02bc'`]/g, "");
+    s = s.replace(/(^|[^a-z0-9])(?:professor|prof|pro|dr)(?![a-z0-9])\.?/g, "$1 ");
+    s = s.replace(/[^a-z0-9\u0600-\u06ff]+/g, " ");
+    s = s.replace(/\s+/g, " ").trim();
+    s = s
+      .replace(/\byoussef\b|\byousif\b|\byousuf\b/g, "yousef")
+      .replace(/\bel\s+(sheikh|tomy|diasty|mozy|kiki|shafay|nekiedy|ahwal|gendy|sayed|morsy|hameed|baz)\b/g, "el$1")
+      .replace(/\bel\s*gh[ae]r[ei]b\b/g, "elghareb")
+      .replace(/\bal\s+tohamy\b/g, "altohamy")
+      .replace(/\babo\s*el\s*ghar\b/g, "aboelghar")
+      .replace(/\babd\s*el\s*hameed\b|\babd\s*el?hameed\b/g, "abdelhameed")
+      .replace(/\babd\s*el\s*aziz\b|\babd\s*el?aziz\b/g, "abdelaziz")
+      .replace(/\babd\s*el\s*khalek\b|\babd\s*el?khalek\b/g, "abdelkhalek")
+      .replace(/\babd\s*el\s*fattah\b|\babd(?:u?l)?\s*fattah\b/g, "abdulfattah")
+      .replace(/\babd\s*el\s*ghany\b|\babd\s*el?ghany\b/g, "abdulghany")
+      .replace(/\babd\s*el\s*mohsen\b|\babd\s*el?mohsen\b/g, "abdelmohsen")
+      .replace(/\babdallah\b|\babdalla\b|\babdollah\b/g, "abdullah")
+      .replace(/\bferaji\b/g, "faraji")
+      .replace(/\bjoana\b/g, "joanna")
+      .replace(/\bshalby\b/g, "shalaby")
+      .replace(/\byosriah\b|\byousriah\b|\byousria\b|\byosria\b/g, "youssriah")
+      .replace(/\bsabry\b/g, "sabri")
+      .replace(/\bhisham\b/g, "hesham")
+      .replace(/\baida\b/g, "ayda");
+    return s;
+  }
+
+  function matchText(haystack, q) {
+    var raw = String(q == null ? "" : q).trim().toLowerCase();
+    if (!raw) return true;
+    var hay = String(haystack == null ? "" : haystack);
+    if (hay.toLowerCase().indexOf(raw) !== -1) return true;
+    var foldedQ = foldSearch(raw);
+    if (!foldedQ) return false;
+    return foldSearch(hay).indexOf(foldedQ) !== -1;
+  }
+
   function text(tag, className, value) {
     var el = document.createElement(tag);
     if (className) el.className = className;
@@ -306,8 +348,8 @@
 
     var rows = displayRecords.filter(function (r) {
       if (q) {
-        var hay = [r.title, r.speaker, r.subspecialty, r.importantNote].join(" ").toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
+        var hay = [r.title, r.speaker, r.subspecialty, r.importantNote].join(" ");
+        if (!matchText(hay, q)) return false;
       }
       if (year) {
         var d = toUTC(r.date);
@@ -444,7 +486,7 @@
         return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
       });
 
-    var rows = ordered.filter(function (g) { return !q || g.filename.toLowerCase().indexOf(q) !== -1; });
+    var rows = ordered.filter(function (g) { return matchText(g.filename, q); });
     var list = by("screenshot-number-body");
     list.replaceChildren();
     var frag = document.createDocumentFragment();
@@ -504,8 +546,8 @@
 
     var rows = channelItems.filter(function (item) {
       if (q) {
-        var hay = [item.title_en, item.title_ar].filter(Boolean).join(" ").toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
+        var hay = [item.title_en, item.title_ar].filter(Boolean).join(" ");
+        if (!matchText(hay, q)) return false;
       }
       if (year) {
         var d = toUTC(item.date);
@@ -677,7 +719,7 @@
 
     var rows = courseSessions.map(function (e, i) { return { e: e, i: i }; }).filter(function (x) {
       var e = x.e;
-      if (q && courseHay(e).toLowerCase().indexOf(q) === -1) return false;
+      if (q && !matchText(courseHay(e), q)) return false;
       if (year && String(e.year) !== year) return false;
       if (spec && (e.subspecialties || []).indexOf(spec) === -1) return false;
       if (speaker && (e.speakers || []).indexOf(speaker) === -1) return false;
@@ -736,10 +778,6 @@
   }
 
   /* ---------- Global search across all sections ---------- */
-
-  function matchText(haystack, q) {
-    return q === "" || String(haystack || "").toLowerCase().indexOf(q) !== -1;
-  }
 
   function matchYear(raw, year) {
     if (!year) return true;
@@ -879,7 +917,7 @@
     list.replaceChildren();
     if (!q && !type && !year && !spec) {
       list.appendChild(emptyState("Search across the whole library", "Type above to search lectures, MEGA files, YouTube videos, and interactive course sessions at once, filter by specialty, or search a date like 21-12-2024."));
-      by("global-count").textContent = "";
+      by("global-count").textContent = lectureTotal + " lectures & videos";
       by("greset").hidden = true;
       return;
     }
@@ -1116,9 +1154,9 @@
     var frag = document.createDocumentFragment();
     var matched = 0;
     benhaPlaylists.forEach(function (pl, i) {
-      var plMatch = !q || String(pl.name).toLowerCase().indexOf(q) !== -1;
+      var plMatch = matchText(pl.name, q);
       var videos = pl.videos.filter(function (v) {
-        return !q || String([v.title_en, v.title_ar].filter(Boolean).join(" ")).toLowerCase().indexOf(q) !== -1;
+        return matchText([v.title_en, v.title_ar].filter(Boolean).join(" "), q);
       });
       if (!q || plMatch || videos.length) {
         var shown = plMatch ? pl.videos : videos;
@@ -1214,8 +1252,8 @@
         if (toggle) toggle.textContent = collapsed ? "Expand" : "Collapse";
       };
 
-      // collapsed by default (all sections)
-      setState(true);
+      // the main search starts open; every other section starts collapsed
+      setState(!sec.hasAttribute("data-default-open"));
 
       head.addEventListener("click", function () {
         setState(!sec.classList.contains("is-collapsed"));

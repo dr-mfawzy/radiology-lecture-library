@@ -123,9 +123,9 @@ main{max-width:1180px;margin:0 auto;padding:22px 20px 56px}
 .site-nav a:hover{background:var(--surface-2);color:var(--brand-strong)}
 .panel{position:relative;margin:0 0 22px;padding:clamp(18px,2.5vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);scroll-margin-top:18px;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
 .panel:after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#e6bb70,#c9a4ff 70%,transparent);border-radius:var(--radius) var(--radius) 0 0;opacity:.9}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.section-head{width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.section-head .count{margin-left:auto}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;margin:0 0 20px;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.section-side{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 12px;margin-left:auto;flex:none;max-width:100%}
+.section-side .count{margin-left:0}
 .eyebrow{margin:0 0 8px;color:var(--eyebrow);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-family:var(--font)}
 .eyebrow:after{content:"";display:block;width:44px;height:3px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent)}
 h2{margin:0;color:var(--ink);font-size:clamp(22px,2.4vw,28px);font-weight:740;letter-spacing:-.02em;line-height:1.2}
@@ -133,16 +133,19 @@ h2{margin:0;color:var(--ink);font-size:clamp(22px,2.4vw,28px);font-weight:740;le
 .count{margin:0;color:var(--muted);font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ---------- Collapsible ---------- */
-.section-toggle{flex:none;align-self:flex-end;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#6d28d9,#4c1d95);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(109,40,217,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;font-family:var(--font)}
+.section-toggle{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#6d28d9,#4c1d95);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px rgba(109,40,217,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;font-family:var(--font)}
 .section-toggle:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(109,40,217,.45);filter:brightness(1.08)}
 .section-toggle::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;transition:transform .2s ease}
 .section.is-collapsed .section-toggle::before{transform:rotate(-90deg)}
+.section.is-collapsed .section-head{margin-bottom:0}
 .section.is-collapsed .section-body{display:none}
 .section-head:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
 
 /* ---------- Toolbar ---------- */
-.toolbar{display:grid;grid-template-columns:minmax(180px,1.6fr) repeat(4,minmax(104px,1fr)) auto;gap:10px;align-items:end;margin-bottom:18px}
-.toolbar-single{grid-template-columns:minmax(220px,1fr)}
+.toolbar{display:grid;grid-template-columns:minmax(270px,1.6fr) repeat(4,minmax(104px,1fr)) auto;gap:10px;align-items:end;margin-bottom:18px}
+.toolbar-3{grid-template-columns:minmax(270px,1.6fr) repeat(3,minmax(104px,1fr)) auto}
+.toolbar-2{grid-template-columns:minmax(270px,1.6fr) repeat(2,minmax(104px,1fr)) auto}
+.toolbar-single{grid-template-columns:minmax(0,420px) auto;justify-content:start}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field-label{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
 input,select{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
@@ -244,16 +247,11 @@ html[data-theme="light"] .lecture-note-label{color:#92400e}
 }
 
 /* ---------- Global search ---------- */
-.global-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
-.global-bar .field-search{flex:1 1 320px}
 .global-results{display:flex;flex-direction:column;gap:0}
 .global-group{margin:10px 0 6px;color:var(--ink);font-size:13px;font-weight:750;letter-spacing:.02em}
 .global-group:first-child{margin-top:0}
 .global-group-count{color:var(--muted);font-weight:650}
 .global-results .file-card{margin:0 0 14px}
-@media (max-width:520px){
-  .global-bar .btn-ghost{flex:1 1 100%}
-}
 
 /* ---------- Radiology Interactive Course 2022-2023 ---------- */
 .course-badge b{font-size:21px;letter-spacing:-.03em}
@@ -284,9 +282,10 @@ html[data-theme="light"] .course-pill{border-color:rgba(109,40,217,.35);backgrou
 
 /* ---------- Responsive ---------- */
 @media (max-width:960px){
-  .toolbar{grid-template-columns:1fr 1fr 1fr}
-  .field-search{grid-column:1/-1}
-  .btn-ghost{grid-column:1/-1;justify-self:start}
+  .toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toolbar-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar .field-search{grid-column:1/-1}
+  .toolbar .btn-ghost{grid-column:1/-1;justify-self:start}
 }
 @media (max-width:860px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -299,8 +298,8 @@ html[data-theme="light"] .course-pill{border-color:rgba(109,40,217,.35);backgrou
 }
 @media (max-width:700px){
   .toolbar{grid-template-columns:1fr 1fr}
-  .field-search{grid-column:1/-1}
-  .btn-ghost{grid-column:1/-1;justify-self:start}
+  .toolbar .field-search{grid-column:1/-1}
+  .toolbar .btn-ghost{grid-column:1/-1;justify-self:start}
 }
 @media (max-width:520px){
   main{padding:18px 14px 44px}
