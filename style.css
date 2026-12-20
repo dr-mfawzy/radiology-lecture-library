@@ -255,6 +255,19 @@ html[data-theme="light"] .lecture-note-label{color:#92400e}
   .global-bar .btn-ghost{flex:1 1 100%}
 }
 
+/* ---------- Radiology Interactive Course 2022-2023 ---------- */
+.course-badge b{font-size:21px;letter-spacing:-.03em}
+.course-badge.is-unknown b{color:var(--muted)}
+.course-badge .course-part{margin-top:4px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--brand-strong);font-size:9px;font-weight:800;letter-spacing:.06em}
+.course-row .row-speaker{line-height:1.5}
+.course-pill{border-color:rgba(167,139,250,.42);background:rgba(167,139,250,.12);color:var(--brand-strong)}
+html[data-theme="light"] .course-pill{border-color:rgba(109,40,217,.35);background:rgba(109,40,217,.08);color:#5b21b6}
+.course-talks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
+.course-talks li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;color:var(--muted);font-size:12px;line-height:1.5}
+.course-talks .talk-topic{color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.course-talks .talk-speaker{color:var(--muted);overflow-wrap:anywhere}
+.course-talks .talk-speaker:before{content:"\2014\00a0";color:var(--muted)}
+
 /* ---------- Footer ---------- */
 .site-footer{margin-top:8px;padding:26px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
 .site-footer strong{color:var(--ink);font-weight:700}
