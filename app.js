@@ -121,6 +121,91 @@
     return foldSearch(hay).indexOf(foldedQ) !== -1;
   }
 
+  /* ---------- Shared filter / sort helpers ---------- */
+
+  var SPEC_ALIASES = { "interventional radiology": "Interventional" };
+
+  function canonicalSpec(value) {
+    var trimmed = String(value == null ? "" : value).trim();
+    if (!trimmed) return "";
+    return SPEC_ALIASES[trimmed.toLowerCase()] || trimmed;
+  }
+
+  function splitPipe(value) {
+    return String(value == null ? "" : value)
+      .split(" | ")
+      .map(function (part) { return part.trim(); })
+      .filter(Boolean);
+  }
+
+  function splitSpecs(value) {
+    return Array.from(new Set(splitPipe(value).map(canonicalSpec).filter(Boolean)));
+  }
+
+  function addUnique(target, values) {
+    (values || []).forEach(function (value) {
+      if (value && target.indexOf(value) === -1) target.push(value);
+    });
+    return target;
+  }
+
+  function uniqueSorted(values) {
+    return Array.from(new Set((values || []).filter(Boolean)))
+      .sort(function (a, b) { return String(a).localeCompare(String(b)); });
+  }
+
+  function yearOf(value) {
+    var d = toUTC(value);
+    return d ? d.getUTCFullYear() : null;
+  }
+
+  function yearsOf(values) {
+    return Array.from(new Set((values || []).map(yearOf).filter(Boolean)))
+      .sort(function (a, b) { return b - a; });
+  }
+
+  function firstSpeaker(list) {
+    return (list && list.length) ? String(list[0]) : "";
+  }
+
+  function compareDates(a, b, ascending) {
+    var da = toUTC(a), db = toUTC(b);
+    var ta = da ? da.getTime() : null, tb = db ? db.getTime() : null;
+    if (ta === null && tb === null) return 0;
+    if (ta === null) return 1;
+    if (tb === null) return -1;
+    return ascending ? ta - tb : tb - ta;
+  }
+
+  // Sort a list of rows with one of the four shared sort modes. `opts` supplies
+  // accessors plus a deterministic fallback comparator for ties and the default
+  // mode. Missing dates and speakers always sort last.
+  function sortRows(rows, mode, opts) {
+    var copy = rows.slice();
+    var tie = opts.tie || function () { return 0; };
+    if (mode === "title") {
+      return copy.sort(function (a, b) {
+        return String(opts.title(a) || "").localeCompare(String(opts.title(b) || "")) || tie(a, b);
+      });
+    }
+    if (mode === "speaker") {
+      return copy.sort(function (a, b) {
+        var sa = firstSpeaker(opts.speakers(a));
+        var sb = firstSpeaker(opts.speakers(b));
+        if (!sa && !sb) return tie(a, b);
+        if (!sa) return 1;
+        if (!sb) return -1;
+        return sa.localeCompare(sb) || tie(a, b);
+      });
+    }
+    if (mode === "date-desc" || mode === "date-asc") {
+      return copy.sort(function (a, b) {
+        return compareDates(opts.date(a), opts.date(b), mode === "date-asc") || tie(a, b);
+      });
+    }
+    return copy.sort(opts.defaultCmp || tie);
+  }
+
   function text(tag, className, value) {
     var el = document.createElement(tag);
     if (className) el.className = className;
@@ -367,8 +452,8 @@
     }).sort(function (a, b) {
       if (mode === "title") return String(a.title || "").localeCompare(String(b.title || ""));
       if (mode === "speaker") {
-        var sa = String(a.speaker || "").trim();
-        var sb = String(b.speaker || "").trim();
+        var sa = firstSpeaker(splitPipe(a.speaker));
+        var sb = firstSpeaker(splitPipe(b.speaker));
         if (!sa && !sb) return String(a.title || "").localeCompare(String(b.title || ""));
         if (!sa) return 1;
         if (!sb) return -1;
@@ -461,42 +546,104 @@
     return card;
   }
 
-  function renderMegaOrder() {
-    var q = by("snq").value.trim().toLowerCase();
-    var groups = new Map();
+  var megaGroupsCache = null;
 
+  function megaGroups() {
+    if (megaGroupsCache) return megaGroupsCache;
+    var groups = new Map();
     videos.forEach(function (v) {
       if (!v.filename) return;
       if (!groups.has(v.filename)) {
-        groups.set(v.filename, { filename: v.filename, lectureDate: "", duration: "", linkMatch: null });
+        groups.set(v.filename, {
+          filename: v.filename, lectureDate: "", duration: "", linkMatch: null,
+          specs: [], speakers: [], effectiveDate: ""
+        });
       }
       var g = groups.get(v.filename);
       if (v.lectureDate && !g.lectureDate) g.lectureDate = v.lectureDate;
       if (v.screenshotDuration && !g.duration) g.duration = v.screenshotDuration;
       if (hasDirect(v.linkMatch) && !hasDirect(g.linkMatch)) g.linkMatch = v.linkMatch;
+      addUnique(g.specs, v.specs);
+      addUnique(g.speakers, v.speakers);
+      if (!g.effectiveDate && v.effectiveDate) g.effectiveDate = v.effectiveDate;
+    });
+    megaGroupsCache = Array.from(groups.values())
+      .filter(function (g) { return hasDirect(g.linkMatch); })
+      .map(function (g) {
+        g.num = fileNumber(g.filename);
+        if (!g.effectiveDate && g.linkMatch && g.linkMatch.date) g.effectiveDate = g.linkMatch.date;
+        g.specs.sort(function (a, b) { return a.localeCompare(b); });
+        g.speakers.sort(function (a, b) { return a.localeCompare(b); });
+        return g;
+      });
+    return megaGroupsCache;
+  }
+
+  function megaOrderCmp(a, b) {
+    if (a.num !== null && b.num === null) return -1;
+    if (a.num === null && b.num !== null) return 1;
+    if (a.num !== null && a.num !== b.num) return a.num - b.num;
+    return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
+  }
+
+  function renderMegaOrder() {
+    var q = by("snq").value.trim().toLowerCase();
+    var year = by("sn-year").value;
+    var spec = by("sn-specialty").value;
+    var speaker = by("sn-speaker").value;
+    var mode = by("sn-sort").value;
+    var all = megaGroups();
+
+    var rows = all.filter(function (g) {
+      var lm = g.linkMatch || {};
+      if (q && !matchText([g.filename, lm.title, lm.speaker].concat(g.specs, g.speakers).join(" "), q)) return false;
+      if (year && String(yearOf(g.effectiveDate) || "") !== year) return false;
+      if (spec && g.specs.indexOf(spec) === -1) return false;
+      if (speaker && g.speakers.indexOf(speaker) === -1) return false;
+      return true;
     });
 
-    var ordered = Array.from(groups.values())
-      .filter(function (g) { return hasDirect(g.linkMatch); })
-      .map(function (g) { return Object.assign({}, g, { num: fileNumber(g.filename) }); })
-      .sort(function (a, b) {
-        if (a.num !== null && b.num === null) return -1;
-        if (a.num === null && b.num !== null) return 1;
-        if (a.num !== null && a.num !== b.num) return a.num - b.num;
-        return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
-      });
+    rows = sortRows(rows, mode, {
+      date: function (g) { return g.effectiveDate; },
+      title: function (g) { return g.filename; },
+      speakers: function (g) { return g.speakers; },
+      tie: megaOrderCmp,
+      defaultCmp: megaOrderCmp
+    });
 
-    var rows = ordered.filter(function (g) { return matchText(g.filename, q); });
     var list = by("screenshot-number-body");
     list.replaceChildren();
     var frag = document.createDocumentFragment();
     rows.forEach(function (g) { frag.appendChild(fileCard(g)); });
-    if (!rows.length) frag.appendChild(emptyState("No files match this search.", "Clear the search to see all files."));
+    if (!rows.length) frag.appendChild(emptyState("No files match these filters.", "Try a different search or clear the filters."));
     list.appendChild(frag);
 
-    by("screenshot-number-count").textContent = q
-      ? rows.length + " of " + ordered.length + " files"
-      : ordered.length + " files with direct links";
+    var active = Boolean(q || year || spec || speaker || mode !== "order");
+    by("screenshot-number-count").textContent = active
+      ? rows.length + " of " + all.length + " files"
+      : all.length + " files with direct links";
+    by("sn-reset").hidden = !active;
+  }
+
+  function initMega() {
+    var all = megaGroups();
+    addOptions(by("sn-year"), yearsOf(all.map(function (g) { return g.effectiveDate; })));
+    addOptions(by("sn-specialty"), uniqueSorted(all.reduce(function (list, g) { return list.concat(g.specs); }, [])));
+    addOptions(by("sn-speaker"), uniqueSorted(all.reduce(function (list, g) { return list.concat(g.speakers); }, [])));
+
+    ["snq", "sn-year", "sn-specialty", "sn-speaker", "sn-sort"].forEach(function (id) {
+      by(id).addEventListener("input", renderMegaOrder);
+    });
+    by("sn-reset").addEventListener("click", function () {
+      by("snq").value = "";
+      by("sn-year").value = "";
+      by("sn-specialty").value = "";
+      by("sn-speaker").value = "";
+      by("sn-sort").value = "order";
+      renderMegaOrder();
+      by("snq").focus();
+    });
+    renderMegaOrder();
   }
 
   function channelRow(item) {
@@ -516,22 +663,38 @@
     if (item.title_ar) {
       main.appendChild(text("p", "row-sub", "(" + item.title_ar + ")"));
     }
-    if (item.duration) {
-      main.appendChild(text("p", "row-meta", "\u23f1 Duration: " + item.duration));
+    var meta = text("p", "row-meta");
+    if (item.speakers && item.speakers.length) {
+      meta.appendChild(text("span", "row-speaker", item.speakers.join(" \u00b7 ")));
     }
+    if (item.duration) {
+      var dur = text("span", "meta-item");
+      if (meta.childNodes.length) dur.appendChild(text("span", "dot"));
+      dur.appendChild(text("span", "pill pill-duration", "\u23f1 " + item.duration));
+      meta.appendChild(dur);
+    }
+    (item.specs || []).forEach(function (sub) {
+      var spec = text("span", "meta-item");
+      spec.appendChild(text("span", "dot"));
+      spec.appendChild(text("span", "pill", sub));
+      meta.appendChild(spec);
+    });
+    if (meta.childNodes.length) main.appendChild(meta);
 
     var links = text("div", "row-links");
-    var a = document.createElement("a");
-    a.className = "chip";
-    a.href = item.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.style.setProperty("--brand", BRAND.YouTube.color);
-    a.style.setProperty("--tint", BRAND.YouTube.tint);
-    a.insertAdjacentHTML("afterbegin", ICONS.YouTube);
-    a.appendChild(text("span", "chip-name", "Watch on YouTube"));
-    links.appendChild(a);
-    links.appendChild(shareButton(item.url, item.title_en || item.title_ar || "YouTube video"));
+    if (provider(item.url)) {
+      var a = document.createElement("a");
+      a.className = "chip";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.setProperty("--brand", BRAND.YouTube.color);
+      a.style.setProperty("--tint", BRAND.YouTube.tint);
+      a.insertAdjacentHTML("afterbegin", ICONS.YouTube);
+      a.appendChild(text("span", "chip-name", "Watch on YouTube"));
+      links.appendChild(a);
+      links.appendChild(shareButton(item.url, item.title_en || item.title_ar || "YouTube video"));
+    }
 
     row.appendChild(date);
     row.appendChild(main);
@@ -542,26 +705,24 @@
   function renderChannel() {
     var q = by("cq").value.trim().toLowerCase();
     var year = by("cyear").value;
+    var spec = by("cspec").value;
+    var speaker = by("cspeaker").value;
     var mode = by("csort").value;
 
     var rows = channelItems.filter(function (item) {
-      if (q) {
-        var hay = [item.title_en, item.title_ar].filter(Boolean).join(" ");
-        if (!matchText(hay, q)) return false;
-      }
-      if (year) {
-        var d = toUTC(item.date);
-        if (!d || String(d.getUTCFullYear()) !== year) return false;
-      }
+      if (q && !matchText([item.title_en, item.title_ar].concat(item.specs || [], item.speakers || []).join(" "), q)) return false;
+      if (year && String(yearOf(item.date) || "") !== year) return false;
+      if (spec && (item.specs || []).indexOf(spec) === -1) return false;
+      if (speaker && (item.speakers || []).indexOf(speaker) === -1) return false;
       return true;
-    }).sort(function (a, b) {
-      if (mode === "title") return String(a.title_en || "").localeCompare(String(b.title_en || ""));
-      var da = toUTC(a.date), db = toUTC(b.date);
-      var ta = da ? da.getTime() : null, tb = db ? db.getTime() : null;
-      if (ta === null && tb === null) return String(a.title_en || "").localeCompare(String(b.title_en || ""));
-      if (ta === null) return 1;
-      if (tb === null) return -1;
-      return mode === "date-asc" ? ta - tb : tb - ta;
+    });
+
+    rows = sortRows(rows, mode, {
+      date: function (item) { return item.date; },
+      title: function (item) { return item.title_en || item.title_ar; },
+      speakers: function (item) { return item.speakers; },
+      tie: function (a, b) { return String(a.title_en || "").localeCompare(String(b.title_en || "")); },
+      defaultCmp: newestFirst
     });
 
     var list = by("channel-body");
@@ -571,27 +732,33 @@
     if (!rows.length) frag.appendChild(emptyState("No videos match these filters.", "Try a different search or clear the filters."));
     list.appendChild(frag);
 
+    var active = Boolean(q || year || spec || speaker || mode !== "date-desc");
     by("channel-count").textContent = rows.length + " of " + channelItems.length + " videos";
-    by("creset").hidden = !(q || year || mode !== "date-desc");
+    by("creset").hidden = !active;
   }
 
   function initChannel() {
-    var years = Array.from(new Set(channelItems.map(function (item) {
-      var d = toUTC(item.date);
-      return d ? d.getUTCFullYear() : null;
-    }).filter(Boolean))).sort(function (a, b) { return b - a; });
-    addOptions(by("cyear"), years);
+    addOptions(by("cyear"), yearsOf(channelItems.map(function (item) { return item.date; })));
+    addOptions(by("cspec"), uniqueSorted(channelItems.reduce(function (list, item) {
+      return list.concat(item.specs || []);
+    }, [])));
+    addOptions(by("cspeaker"), uniqueSorted(channelItems.reduce(function (list, item) {
+      return list.concat(item.speakers || []);
+    }, [])));
 
-    ["cq", "cyear", "csort"].forEach(function (id) {
+    ["cq", "cyear", "cspec", "cspeaker", "csort"].forEach(function (id) {
       by(id).addEventListener("input", renderChannel);
     });
     by("creset").addEventListener("click", function () {
       by("cq").value = "";
       by("cyear").value = "";
+      by("cspec").value = "";
+      by("cspeaker").value = "";
       by("csort").value = "date-desc";
       renderChannel();
       by("cq").focus();
     });
+    renderChannel();
   }
 
   /* ---------- Radiology Interactive Course 2022-2023 ---------- */
@@ -626,10 +793,8 @@
     return a.i - b.i;
   }
 
-  function courseSorted(entries) {
-    return entries.map(function (e, i) { return { e: e, i: i }; })
-      .sort(courseCmp)
-      .map(function (x) { return x.e; });
+  function courseDefaultCmp(a, b) {
+    return courseCmp({ e: a, i: courseSessions.indexOf(a) }, { e: b, i: courseSessions.indexOf(b) });
   }
 
   function courseChip(url, index, total) {
@@ -700,7 +865,7 @@
     }
 
     var links = text("div", "row-links");
-    var urls = Array.isArray(entry.links) ? entry.links : [];
+    var urls = (Array.isArray(entry.links) ? entry.links : []).filter(function (url) { return provider(url); });
     urls.forEach(function (url, index) { links.appendChild(courseChip(url, index, urls.length)); });
     if (urls.length) links.appendChild(shareButton(urls[0], courseShareTitle(entry)));
 
@@ -729,7 +894,10 @@
         return String(a.e.title || "").localeCompare(String(b.e.title || "")) || courseCmp(a, b);
       }
       if (mode === "speaker") {
-        var sa = (a.e.speakers || [])[0] || "", sb = (b.e.speakers || [])[0] || "";
+        var sa = firstSpeaker(a.e.speakers), sb = firstSpeaker(b.e.speakers);
+        if (!sa && !sb) return String(a.e.title || "").localeCompare(String(b.e.title || "")) || courseCmp(a, b);
+        if (!sa) return 1;
+        if (!sb) return -1;
         return sa.localeCompare(sb) || String(a.e.title || "").localeCompare(String(b.e.title || "")) || courseCmp(a, b);
       }
       var c = courseCmp(a, b);
@@ -804,99 +972,47 @@
     return d.getUTCDate() === dq.d && d.getUTCMonth() + 1 === dq.m && d.getUTCFullYear() === dq.y;
   }
 
-  var SPEC_RULES = [
-    { spec: "Cardiac", kw: ["cardiac", "coronary", "cardiom", "heart", "cardio", "قلب", "قلبية"] },
-    { spec: "Chest", kw: ["chest", "lung", "thorax", "pulmonary", "mediastin", "pleural", "respiratory", "صدر", "رئة", "رئوي", "رئوية"] },
-    { spec: "Breast", kw: ["breast", "mammo", "mamm", "ثدي", "ثدى"] },
-    { spec: "MSK", kw: ["msk", "musculoskelet", "bone", "knee", "shoulder", "arthrography", "ankle", "wrist", "joint", "skeletal", "spine", "عظام", "عظمي", "مفاصل", "ركبة", "كتف"] },
-    { spec: "Neuro", kw: ["neuro", "brain", "intracranial", "cns", "spinal cord", "transcranial", "white matter", "multiple sclerosis", "sellar", "inner ear", "neuroimaging", "head & neck", "مخ", "دماغ", "أعصاب", "عصبي", "عصبية"] },
-    { spec: "Female", kw: ["female", "uterus", "obstetr", "fetal", "trimester", "twin", "pregnancy", "pelvic", "hysterosalping", "hsg", "placenta", "hydrops", "نساء", "أنثى", "رحم", "حمل", "جنين", "حوض"] },
-    { spec: "Pediatric", kw: ["pediatric", "paediatric", "children", "child", "أطفال", "طفل"] },
-    { spec: "Interventional", kw: ["interven", "embolization", "biopsy", "vascular", "hcc", "تدخل", "تداخل", "قسطرة", "أوعية", "وعائي"] },
-    { spec: "Genitourinary", kw: ["renal", "genitourinary", "kidney", "urinary", "urology", "urologic", "كلى", "كلوي", "مسالك", "بول"] },
-    { spec: "GIT", kw: ["git", "gastro", "liver", "hepato", "biliary", "spleen", "gall", "gallbladder", "gallstone", "gallstones", "gall stone", "pancreas", "anorectal", "intestine", "bowel", "كبد", "مرارة", "بنكرياس", "أمعاء", "قولون", "هضمي"] },
-    { spec: "Thyroid", kw: ["thyroid", "درقية", "غدة درقية"] },
-    { spec: "Nuclear", kw: ["nuclear", "gamma", "pet ct", "pet/ct", "نووي", "ذري"] }
-  ];
-
-  var WORD_BOUNDARY_KW = { "git": 1, "gall": 1, "cns": 1, "hsg": 1, "hcc": 1 };
-
-  function specKeywordHit(hay, keyword) {
-    var kw = String(keyword || "").toLowerCase();
-    if (!kw) return false;
-    if (!WORD_BOUNDARY_KW[kw]) return hay.indexOf(kw) !== -1;
-    var escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp("(^|[^a-z0-9])" + escaped + "($|[^a-z0-9])").test(hay);
+  function specsOfLecture(r) {
+    return splitSpecs(r && r.subspecialty);
   }
 
-  function textHasSpec(text, spec) {
-    var hay = String(text || "").toLowerCase();
-    for (var i = 0; i < SPEC_RULES.length; i++) {
-      if (SPEC_RULES[i].spec !== spec) continue;
-      var kws = SPEC_RULES[i].kw;
-      for (var j = 0; j < kws.length; j++) {
-        if (specKeywordHit(hay, kws[j])) return true;
-      }
-      return false;
-    }
-    return false;
+  function speakersOfLecture(r) {
+    return splitPipe(r && r.speaker);
   }
 
-  function globalLectureHit(r, q, year, spec, dq) {
+  function globalLectureHit(r, q, year, spec, speaker, dq) {
+    var subs = specsOfLecture(r);
+    var names = speakersOfLecture(r);
     if (!matchYear(r.date, year)) return false;
-    if (spec) {
-      var subs = String(r.subspecialty || "").split(" | ").map(function (s) { return s.trim(); });
-      if (subs.indexOf(spec) === -1) return false;
-    }
+    if (spec && subs.indexOf(spec) === -1) return false;
+    if (speaker && names.indexOf(speaker) === -1) return false;
     if (dq) return matchDate(r.date, dq);
-    return matchText([r.title, r.speaker, r.subspecialty, r.importantNote].join(" "), q);
+    return matchText([r.title, r.speaker, r.subspecialty, r.importantNote].concat(subs, names).join(" "), q);
   }
 
-  function globalFileHit(g, q, year, spec, dq) {
-    if (!matchYear(g.lectureDate, year)) return false;
+  function globalFileHit(g, q, year, spec, speaker, dq) {
+    if (!matchYear(g.effectiveDate, year)) return false;
+    if (spec && (g.specs || []).indexOf(spec) === -1) return false;
+    if (speaker && (g.speakers || []).indexOf(speaker) === -1) return false;
+    if (dq) return matchDate(g.effectiveDate, dq);
     var lm = g.linkMatch || {};
-    if (spec && !textHasSpec([g.filename, lm.title, lm.speaker].join(" "), spec)) return false;
-    if (dq) return matchDate(g.lectureDate, dq);
-    return matchText([g.filename, lm.title, lm.speaker].join(" "), q);
+    return matchText([g.filename, lm.title, lm.speaker].concat(g.specs || [], g.speakers || []).join(" "), q);
   }
 
-  function globalChannelHit(item, q, year, spec, dq) {
+  function globalChannelHit(item, q, year, spec, speaker, dq) {
     if (!matchYear(item.date, year)) return false;
-    if (spec && !textHasSpec([item.title_en, item.title_ar].filter(Boolean).join(" "), spec)) return false;
+    if (spec && (item.specs || []).indexOf(spec) === -1) return false;
+    if (speaker && (item.speakers || []).indexOf(speaker) === -1) return false;
     if (dq) return matchDate(item.date, dq);
-    return matchText([item.title_en, item.title_ar].filter(Boolean).join(" "), q);
+    return matchText([item.title_en, item.title_ar].concat(item.specs || [], item.speakers || []).join(" "), q);
   }
 
-  function globalCourseHit(entry, q, year, spec, dq) {
+  function globalCourseHit(entry, q, year, spec, speaker, dq) {
     if (year && String(entry.year) !== year) return false;
     if (spec && (entry.subspecialties || []).indexOf(spec) === -1) return false;
+    if (speaker && (entry.speakers || []).indexOf(speaker) === -1) return false;
     if (dq) return matchDate(entry.date, dq);
     return matchText(courseHay(entry), q);
-  }
-
-  function globalRow(kind, title, sub, date, chips, extraClass) {
-    var row = document.createElement("article");
-    row.className = "lecture-row" + (extraClass ? " " + extraClass : "");
-
-    var d = toUTC(date);
-    var dateEl = document.createElement(d ? "time" : "div");
-    dateEl.className = "row-date" + (d ? "" : " is-empty");
-    if (d) dateEl.dateTime = d.toISOString().slice(0, 10);
-    dateEl.appendChild(text("b", null, d ? String(d.getUTCDate()).padStart(2, "0") : "\u2014"));
-    dateEl.appendChild(text("span", null, d ? MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear() : ""));
-
-    var main = text("div", "row-main");
-    main.appendChild(text("h3", "row-title", title));
-    if (sub) main.appendChild(text("p", "row-sub", sub));
-    main.appendChild(text("p", "row-meta", kind));
-
-    var links = text("div", "row-links");
-    if (chips) links.appendChild(chips);
-
-    row.appendChild(dateEl);
-    row.appendChild(main);
-    row.appendChild(links);
-    return row;
   }
 
   function globalGroupHeading(name, count) {
@@ -907,15 +1023,17 @@
   }
 
   function renderGlobal() {
-    var q = by("gq").value.trim().toLowerCase();
-    var type = by("gtype").value;
+    var q = by("gq").value.trim();
     var year = by("gyear").value;
     var spec = by("gspec").value;
+    var speaker = by("gspeaker").value;
+    var mode = by("gsort").value;
     var dq = parseDateQuery(q);
 
     var list = by("global-body");
     list.replaceChildren();
-    if (!q && !type && !year && !spec) {
+    var active = Boolean(q || year || spec || speaker || mode !== "default");
+    if (!active) {
       list.appendChild(emptyState("Search across the whole library", "Type above to search lectures, MEGA files, YouTube videos, and interactive course sessions at once, filter by specialty, or search a date like 21-12-2024."));
       by("global-count").textContent = lectureTotal + " lectures & videos";
       by("greset").hidden = true;
@@ -925,99 +1043,98 @@
     var frag = document.createDocumentFragment();
     var total = 0;
 
-    if (!type || type === "lectures") {
-      var lectures = displayRecords.filter(function (r) { return globalLectureHit(r, q, year, spec, dq); })
-        .sort(newestFirst);
-      if (lectures.length) {
-        frag.appendChild(globalGroupHeading("Lecture catalog", lectures.length));
-        var lf = document.createDocumentFragment();
-        lectures.forEach(function (r) { lf.appendChild(lectureRow(r)); });
-        frag.appendChild(lf);
-        total += lectures.length;
-      }
+    var lectures = sortRows(displayRecords.filter(function (r) {
+      return globalLectureHit(r, q, year, spec, speaker, dq);
+    }), mode, {
+      date: function (r) { return r.date; },
+      title: function (r) { return r.title; },
+      speakers: function (r) { return speakersOfLecture(r); },
+      tie: function (a, b) { return String(a.title || "").localeCompare(String(b.title || "")); },
+      defaultCmp: newestFirst
+    });
+    if (lectures.length) {
+      frag.appendChild(globalGroupHeading("Lecture catalog", lectures.length));
+      var lf = document.createDocumentFragment();
+      lectures.forEach(function (r) { lf.appendChild(lectureRow(r)); });
+      frag.appendChild(lf);
+      total += lectures.length;
     }
 
-    if (!type || type === "files") {
-      var groups = new Map();
-      videos.forEach(function (v) {
-        if (!v.filename) return;
-        if (!groups.has(v.filename)) {
-          groups.set(v.filename, { filename: v.filename, lectureDate: "", duration: "", linkMatch: null });
-        }
-        var g = groups.get(v.filename);
-        if (v.lectureDate && !g.lectureDate) g.lectureDate = v.lectureDate;
-        if (v.screenshotDuration && !g.duration) g.duration = v.screenshotDuration;
-        if (hasDirect(v.linkMatch) && !hasDirect(g.linkMatch)) g.linkMatch = v.linkMatch;
+    var files = sortRows(megaGroups().filter(function (g) {
+      return globalFileHit(g, q, year, spec, speaker, dq);
+    }), mode, {
+      date: function (g) { return g.effectiveDate; },
+      title: function (g) { return g.filename; },
+      speakers: function (g) { return g.speakers; },
+      tie: megaOrderCmp,
+      defaultCmp: megaOrderCmp
+    });
+    if (files.length) {
+      frag.appendChild(globalGroupHeading("MEGA order files", files.length));
+      var ff = document.createDocumentFragment();
+      files.forEach(function (g) { ff.appendChild(fileCard(g)); });
+      frag.appendChild(ff);
+      total += files.length;
+    }
+
+    var ch = sortRows(channelItems.filter(function (item) {
+      return globalChannelHit(item, q, year, spec, speaker, dq);
+    }), mode, {
+      date: function (item) { return item.date; },
+      title: function (item) { return item.title_en || item.title_ar; },
+      speakers: function (item) { return item.speakers; },
+      tie: function (a, b) { return String(a.title_en || "").localeCompare(String(b.title_en || "")); },
+      defaultCmp: newestFirst
+    });
+    if (ch.length) {
+      frag.appendChild(globalGroupHeading("YouTube channel videos", ch.length));
+      var cf = document.createDocumentFragment();
+      ch.forEach(function (item) { cf.appendChild(channelRow(item)); });
+      frag.appendChild(cf);
+      total += ch.length;
+    }
+
+    var bh = [];
+    benhaPlaylists.forEach(function (pl) {
+      (pl.videos || []).forEach(function (v) {
+        if (globalChannelHit(v, q, year, spec, speaker, dq)) bh.push({ pl: pl.name, v: v });
       });
-      var files = Array.from(groups.values())
-        .filter(function (g) { return hasDirect(g.linkMatch) && globalFileHit(g, q, year, spec, dq); })
-        .map(function (g) { return Object.assign({}, g, { num: fileNumber(g.filename) }); })
-        .sort(function (a, b) {
-          if (a.num !== null && b.num === null) return -1;
-          if (a.num === null && b.num !== null) return 1;
-          if (a.num !== null && a.num !== b.num) return a.num - b.num;
-          return String(a.filename).localeCompare(String(b.filename), undefined, { numeric: true, sensitivity: "base" });
-        });
-      if (files.length) {
-        frag.appendChild(globalGroupHeading("MEGA order files", files.length));
-        var ff = document.createDocumentFragment();
-        files.forEach(function (g) { ff.appendChild(fileCard(g)); });
-        frag.appendChild(ff);
-        total += files.length;
-      }
-    }
-
-    if (!type || type === "videos") {
-      var ch = channelItems.filter(function (item) { return globalChannelHit(item, q, year, spec, dq); })
-        .slice().sort(newestFirst);
-      if (ch.length) {
-        frag.appendChild(globalGroupHeading("YouTube channel videos", ch.length));
-        var cf = document.createDocumentFragment();
-        ch.forEach(function (item) { cf.appendChild(channelRow(item)); });
-        frag.appendChild(cf);
-        total += ch.length;
-      }
-    }
-
-    if (!type || type === "videos") {
-      var bh = [];
-      benhaPlaylists.forEach(function (pl) {
-        pl.videos.forEach(function (v) {
-          if (globalChannelHit(v, q, year, spec, dq)) bh.push({ pl: pl.name, v: v });
-        });
+    });
+    bh = sortRows(bh, mode, {
+      date: function (hit) { return hit.v.date; },
+      title: function (hit) { return hit.v.title_en || hit.v.title_ar; },
+      speakers: function (hit) { return hit.v.speakers; },
+      tie: function (a, b) { return String(a.v.title_en || "").localeCompare(String(b.v.title_en || "")); },
+      defaultCmp: function (a, b) { return newestFirst(a.v, b.v); }
+    });
+    if (bh.length) {
+      frag.appendChild(globalGroupHeading("Benha University playlists", bh.length));
+      var bf = document.createDocumentFragment();
+      bh.forEach(function (hit) {
+        var row = channelRow(hit.v);
+        var plMeta = text("p", "row-meta benha-pl-name", "Playlist: " + hit.pl);
+        row.querySelector(".row-main").appendChild(plMeta);
+        bf.appendChild(row);
       });
-      bh.sort(function (a, b) { return newestFirst(a.v, b.v); });
-      if (bh.length) {
-        frag.appendChild(globalGroupHeading("Benha University playlists", bh.length));
-        var bf = document.createDocumentFragment();
-        bh.forEach(function (hit) {
-          var row = channelRow(hit.v);
-          var sub = row.querySelector(".row-sub");
-          var meta = row.querySelector(".row-meta");
-          if (!meta) {
-            meta = text("p", "row-meta", hit.pl);
-            row.querySelector(".row-main").appendChild(meta);
-          } else {
-            meta.textContent = hit.pl;
-          }
-          bf.appendChild(row);
-        });
-        frag.appendChild(bf);
-        total += bh.length;
-      }
+      frag.appendChild(bf);
+      total += bh.length;
     }
 
-    if (!type || type === "course") {
-      var cs = courseSorted(courseSessions.filter(function (e) {
-        return globalCourseHit(e, q, year, spec, dq);
-      }));
-      if (cs.length) {
-        frag.appendChild(globalGroupHeading("Radiology Interactive Course 2022-2023", cs.length));
-        var cof = document.createDocumentFragment();
-        cs.forEach(function (e) { cof.appendChild(courseRow(e)); });
-        frag.appendChild(cof);
-        total += cs.length;
-      }
+    var cs = sortRows(courseSessions.filter(function (e) {
+      return globalCourseHit(e, q, year, spec, speaker, dq);
+    }), mode, {
+      date: function (e) { return e.date; },
+      title: function (e) { return e.title; },
+      speakers: function (e) { return e.speakers; },
+      tie: courseDefaultCmp,
+      defaultCmp: courseDefaultCmp
+    });
+    if (cs.length) {
+      frag.appendChild(globalGroupHeading("Radiology Interactive Course 2022-2023", cs.length));
+      var cof = document.createDocumentFragment();
+      cs.forEach(function (e) { cof.appendChild(courseRow(e)); });
+      frag.appendChild(cof);
+      total += cs.length;
     }
 
     if (!total) {
@@ -1026,50 +1143,55 @@
     list.appendChild(frag);
 
     by("global-count").textContent = total + " result" + (total === 1 ? "" : "s") + " across the library";
-    by("greset").hidden = !(q || type || year || spec);
+    by("greset").hidden = !active;
   }
 
   function initGlobal() {
-    var years = Array.from(new Set(
-      displayRecords.map(function (r) {
-        var d = toUTC(r.date);
-        return d ? d.getUTCFullYear() : null;
-      }).filter(Boolean).concat(
-        channelItems.map(function (item) {
-          var d = toUTC(item.date);
-          return d ? d.getUTCFullYear() : null;
-        }).filter(Boolean)
-      ).concat(
-        benhaPlaylists.reduce(function (all, p) {
-          return all.concat((p.videos || []).map(function (v) {
-            var d = toUTC(v.date);
-            return d ? d.getUTCFullYear() : null;
-          }));
-        }, []).filter(Boolean)
-      ).concat(
-        courseSessions.map(function (e) { return Number(e.year) || null; }).filter(Boolean)
-      )
-    )).sort(function (a, b) { return b - a; });
+    var mega = megaGroups();
+    var benhaVideos = benhaPlaylists.reduce(function (all, p) {
+      return all.concat(p.videos || []);
+    }, []);
+
+    var yearValues = []
+      .concat(displayRecords.map(function (r) { return yearOf(r.date); }))
+      .concat(mega.map(function (g) { return yearOf(g.effectiveDate); }))
+      .concat(channelItems.map(function (item) { return yearOf(item.date); }))
+      .concat(benhaVideos.map(function (v) { return yearOf(v.date); }))
+      .concat(courseSessions.map(function (e) { return Number(e.year) || null; }));
+    var years = Array.from(new Set(yearValues.filter(Boolean))).sort(function (a, b) { return b - a; });
     addOptions(by("gyear"), years);
 
-    var specs = Array.from(new Set(displayRecords.reduce(function (all, r) {
-      return all.concat(String(r.subspecialty || "").split(" | ").map(function (s) { return s.trim(); }).filter(Boolean));
-    }, []).concat(courseSessions.reduce(function (all, e) {
-      return all.concat(e.subspecialties || []);
-    }, [])))).sort(function (a, b) { return a.localeCompare(b); });
-    addOptions(by("gspec"), specs);
+    var specValues = []
+      .concat(displayRecords.reduce(function (all, r) { return all.concat(specsOfLecture(r)); }, []))
+      .concat(courseSessions.reduce(function (all, e) {
+        return all.concat((e.subspecialties || []).map(canonicalSpec));
+      }, []))
+      .concat(mega.reduce(function (all, g) { return all.concat(g.specs); }, []))
+      .concat(channelItems.reduce(function (all, item) { return all.concat(item.specs || []); }, []))
+      .concat(benhaVideos.reduce(function (all, v) { return all.concat(v.specs || []); }, []));
+    addOptions(by("gspec"), uniqueSorted(specValues));
 
-    ["gq", "gtype", "gspec", "gyear"].forEach(function (id) {
+    var speakerValues = []
+      .concat(displayRecords.reduce(function (all, r) { return all.concat(speakersOfLecture(r)); }, []))
+      .concat(courseSessions.reduce(function (all, e) { return all.concat(e.speakers || []); }, []))
+      .concat(mega.reduce(function (all, g) { return all.concat(g.speakers); }, []))
+      .concat(channelItems.reduce(function (all, item) { return all.concat(item.speakers || []); }, []))
+      .concat(benhaVideos.reduce(function (all, v) { return all.concat(v.speakers || []); }, []));
+    addOptions(by("gspeaker"), uniqueSorted(speakerValues));
+
+    ["gq", "gyear", "gspec", "gspeaker", "gsort"].forEach(function (id) {
       by(id).addEventListener("input", renderGlobal);
     });
     by("greset").addEventListener("click", function () {
       by("gq").value = "";
-      by("gtype").value = "";
-      by("gspec").value = "";
       by("gyear").value = "";
+      by("gspec").value = "";
+      by("gspeaker").value = "";
+      by("gsort").value = "default";
       renderGlobal();
       by("gq").focus();
     });
+    renderGlobal();
   }
 
   /* ---------- Benha playlists section ---------- */
@@ -1088,12 +1210,26 @@
     var main = text("div", "row-main");
     main.appendChild(text("h3", "row-title", item.title_en || "Untitled video"));
     if (item.title_ar) main.appendChild(text("p", "row-sub", "(" + item.title_ar + ")"));
-    if (item.duration) {
-      main.appendChild(text("p", "row-meta", "\u23f1 Duration: " + item.duration));
+    var meta = text("p", "row-meta");
+    if (item.speakers && item.speakers.length) {
+      meta.appendChild(text("span", "row-speaker", item.speakers.join(" \u00b7 ")));
     }
+    if (item.duration) {
+      var dur = text("span", "meta-item");
+      if (meta.childNodes.length) dur.appendChild(text("span", "dot"));
+      dur.appendChild(text("span", "pill pill-duration", "\u23f1 " + item.duration));
+      meta.appendChild(dur);
+    }
+    (item.specs || []).forEach(function (sub) {
+      var spec = text("span", "meta-item");
+      spec.appendChild(text("span", "dot"));
+      spec.appendChild(text("span", "pill", sub));
+      meta.appendChild(spec);
+    });
+    if (meta.childNodes.length) main.appendChild(meta);
 
     var links = text("div", "row-links");
-    if (item.url && String(item.url).indexOf("http") === 0) {
+    if (provider(item.url)) {
       var a = document.createElement("a");
       a.className = "chip";
       a.href = item.url;
@@ -1113,7 +1249,7 @@
     return row;
   }
 
-  function playlistCard(pl, index, open) {
+  function playlistCard(pl, index, open, countLabel, onToggle) {
     var card = document.createElement("article");
     card.className = "playlist-card" + (open ? " is-open" : "");
     card.dataset.playlist = String(index);
@@ -1127,12 +1263,13 @@
     var titleWrap = text("span", "playlist-title");
     titleWrap.textContent = pl.name;
     btn.appendChild(titleWrap);
-    btn.appendChild(text("span", "playlist-meta", pl.count + (pl.count === 1 ? " video" : " videos")));
+    btn.appendChild(text("span", "playlist-meta", countLabel || (pl.count + (pl.count === 1 ? " video" : " videos"))));
     btn.insertAdjacentHTML("beforeend", '<svg class="playlist-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
 
     btn.addEventListener("click", function () {
       var openNow = card.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", openNow ? "true" : "false");
+      if (onToggle) onToggle(openNow);
     });
 
     var body = text("div", "playlist-body");
@@ -1146,36 +1283,112 @@
     return card;
   }
 
-  function renderBenha() {
-    var q = by("bq").value.trim().toLowerCase();
-    var list = by("benha-body");
-    list.replaceChildren();
+  var benhaOpen = new Set();
+  var benhaFiltering = false;
 
-    var frag = document.createDocumentFragment();
-    var matched = 0;
+  function renderBenha() {
+    var q = by("bq").value.trim();
+    var year = by("byear").value;
+    var spec = by("bspec").value;
+    var speaker = by("bspeaker").value;
+    var mode = by("bsort").value;
+    var filtering = Boolean(q || year || spec || speaker);
+    var active = filtering || mode !== "playlist";
+
+    if (filtering && !benhaFiltering) {
+      benhaPlaylists.forEach(function (_, i) { benhaOpen.add(i); });
+    } else if (!filtering && benhaFiltering) {
+      benhaOpen.clear();
+    }
+    benhaFiltering = filtering;
+
+    var entries = [];
+    var matchedVideos = 0;
     benhaPlaylists.forEach(function (pl, i) {
-      var plMatch = matchText(pl.name, q);
-      var videos = pl.videos.filter(function (v) {
-        return matchText([v.title_en, v.title_ar].filter(Boolean).join(" "), q);
+      var plMatch = !q || matchText(pl.name, q);
+      var videos = (pl.videos || []).filter(function (v) {
+        if (!plMatch && !matchText([v.title_en, v.title_ar].concat(v.specs || [], v.speakers || []).join(" "), q)) return false;
+        if (year && String(yearOf(v.date) || "") !== year) return false;
+        if (spec && (v.specs || []).indexOf(spec) === -1) return false;
+        if (speaker && (v.speakers || []).indexOf(speaker) === -1) return false;
+        return true;
       });
-      if (!q || plMatch || videos.length) {
-        var shown = plMatch ? pl.videos : videos;
-        var card = playlistCard(Object.assign({}, pl, { videos: shown, count: shown.length }), i, false);
-        frag.appendChild(card);
-        matched += shown.length;
-      }
+      if (!videos.length) return;
+      matchedVideos += videos.length;
+      entries.push({ pl: pl, i: i, videos: videos });
     });
 
-    if (!matched && q) {
-      frag.appendChild(emptyState("No playlists or videos match.", "Try a different term, or search in Arabic."));
+    entries = sortRows(entries, mode, {
+      date: function (e) {
+        var best = "";
+        e.videos.forEach(function (v) {
+          if (!toUTC(v.date)) return;
+          if (!best || compareDates(v.date, best, false) < 0) best = v.date;
+        });
+        return best;
+      },
+      title: function (e) { return e.pl.name; },
+      speakers: function (e) {
+        var names = [];
+        e.videos.forEach(function (v) { addUnique(names, v.speakers || []); });
+        names.sort(function (a, b) { return a.localeCompare(b); });
+        return names;
+      },
+      tie: function (a, b) { return a.i - b.i; },
+      defaultCmp: function (a, b) { return a.i - b.i; }
+    });
+
+    var list = by("benha-body");
+    list.replaceChildren();
+    var frag = document.createDocumentFragment();
+    entries.forEach(function (entry) {
+      var pl = entry.pl;
+      var shown = entry.videos;
+      var countLabel = filtering
+        ? shown.length + " of " + (pl.videos || []).length + " videos"
+        : pl.count + (pl.count === 1 ? " video" : " videos");
+      frag.appendChild(playlistCard(
+        { name: pl.name, videos: shown, count: shown.length },
+        entry.i,
+        benhaOpen.has(entry.i),
+        countLabel,
+        function (openNow) {
+          if (openNow) benhaOpen.add(entry.i); else benhaOpen.delete(entry.i);
+        }
+      ));
+    });
+
+    if (active && !entries.length) {
+      frag.appendChild(emptyState("No playlists or videos match.", "Try a different term or clear the filters."));
     }
     list.appendChild(frag);
 
-    by("benha-count").textContent = q
-      ? matched + " matching videos"
+    by("benha-count").textContent = filtering
+      ? matchedVideos + (matchedVideos === 1 ? " matching video" : " matching videos")
       : benhaPlaylists.length + " playlists \u00b7 " +
         benhaPlaylists.reduce(function (n, p) { return n + p.count; }, 0) + " videos";
-    by("breset").hidden = !q;
+    by("breset").hidden = !active;
+  }
+
+  function initBenha() {
+    var allVideos = benhaPlaylists.reduce(function (all, p) { return all.concat(p.videos || []); }, []);
+    addOptions(by("byear"), yearsOf(allVideos.map(function (v) { return v.date; })));
+    addOptions(by("bspec"), uniqueSorted(allVideos.reduce(function (all, v) { return all.concat(v.specs || []); }, [])));
+    addOptions(by("bspeaker"), uniqueSorted(allVideos.reduce(function (all, v) { return all.concat(v.speakers || []); }, [])));
+
+    ["bq", "byear", "bspec", "bspeaker", "bsort"].forEach(function (id) {
+      by(id).addEventListener("input", renderBenha);
+    });
+    by("breset").addEventListener("click", function () {
+      by("bq").value = "";
+      by("byear").value = "";
+      by("bspec").value = "";
+      by("bspeaker").value = "";
+      by("bsort").value = "playlist";
+      renderBenha();
+      by("bq").focus();
+    });
+    renderBenha();
   }
 
   var courseLinkCount = 0;
@@ -1210,7 +1423,6 @@
   ["q", "year", "specialty", "speaker", "sort"].forEach(function (id) {
     by(id).addEventListener("input", renderCatalog);
   });
-  by("snq").addEventListener("input", renderMegaOrder);
 
   by("reset-filters").addEventListener("click", function () {
     by("q").value = "";
@@ -1220,13 +1432,6 @@
     by("sort").value = "date-desc";
     renderCatalog();
     by("q").focus();
-  });
-
-  by("bq").addEventListener("input", renderBenha);
-  by("breset").addEventListener("click", function () {
-    by("bq").value = "";
-    renderBenha();
-    by("bq").focus();
   });
 
   /* ---------- Collapsible sections ---------- */
@@ -1305,13 +1510,11 @@
   });
 
   renderCatalog();
-  renderMegaOrder();
+  initMega();
   initChannel();
-  renderChannel();
   initCourse();
   initGlobal();
-  renderGlobal();
-  renderBenha();
+  initBenha();
   initCollapsible();
   window.addEventListener("hashchange", expandHashSection);
   expandHashSection();

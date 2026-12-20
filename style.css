@@ -142,10 +142,7 @@ h2{margin:0;color:var(--ink);font-size:clamp(22px,2.4vw,28px);font-weight:740;le
 .section-head:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
 
 /* ---------- Toolbar ---------- */
-.toolbar{display:grid;grid-template-columns:minmax(270px,1.6fr) repeat(4,minmax(104px,1fr)) auto;gap:10px;align-items:end;margin-bottom:18px}
-.toolbar-3{grid-template-columns:minmax(270px,1.6fr) repeat(3,minmax(104px,1fr)) auto}
-.toolbar-2{grid-template-columns:minmax(270px,1.6fr) repeat(2,minmax(104px,1fr)) auto}
-.toolbar-single{grid-template-columns:minmax(0,420px) auto;justify-content:start}
+.toolbar{display:grid;grid-template-columns:minmax(230px,1.6fr) repeat(4,minmax(104px,1fr)) auto;gap:10px;align-items:end;margin-bottom:18px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field-label{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
 input,select{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
@@ -282,8 +279,7 @@ html[data-theme="light"] .course-pill{border-color:rgba(109,40,217,.35);backgrou
 
 /* ---------- Responsive ---------- */
 @media (max-width:960px){
-  .toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .toolbar-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   .toolbar .field-search{grid-column:1/-1}
   .toolbar .btn-ghost{grid-column:1/-1;justify-self:start}
 }
